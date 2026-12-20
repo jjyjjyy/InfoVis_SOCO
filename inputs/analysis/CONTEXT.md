@@ -1,11 +1,10 @@
-# Analysis context
+# Conditions and behavior labels
 
-[Condition comparison](INPUTS.md) reads `analysis_context`. It also accepts [questions](INPUTS.md#research-questions). [Quick analysis](INPUTS.md#quick-analysis) can copy two conditions into its local label plan.
+Add `analysis_context` to [project.json](../INPUTS.md#projectjson).
+The example pairs the first and last two minutes of two recordings.
 
-## Project definitions
-
-Optional `analysis_context` in `project.json`. Each definition is identified by `(id, revision)` within a project.
-The example assumes two 600 s recordings. Each condition contains intervals from both recordings.
+<details>
+<summary>Example analysis_context</summary>
 
 ```json
 {
@@ -14,11 +13,11 @@ The example assumes two 600 s recordings. Each condition contains intervals from
       "id": "phase",
       "revision": 1,
       "conditions": [
-        {"id":"early","name":"Early exploration","members":[
+        {"id":"early","name":"Early","members":[
           {"recording_id":"rec01","start_s":0,"end_s":120,"group_id":"animal1"},
           {"recording_id":"rec02","start_s":0,"end_s":120,"group_id":"animal2"}
         ]},
-        {"id":"late","name":"Late exploration","members":[
+        {"id":"late","name":"Late","members":[
           {"recording_id":"rec01","start_s":480,"end_s":600,"group_id":"animal1"},
           {"recording_id":"rec02","start_s":480,"end_s":600,"group_id":"animal2"}
         ]}
@@ -37,7 +36,7 @@ The example assumes two 600 s recordings. Each condition contains intervals from
     }],
     "questions": [{
       "question_id": "phase-movement",
-      "title": "Does low movement increase late in the recording?",
+      "title": "Does low movement increase?",
       "condition_ref": {"id":"phase","revision":1},
       "annotation_ref": {"id":"low-movement","revision":2},
       "measure": "time_share",
@@ -48,32 +47,41 @@ The example assumes two 600 s recordings. Each condition contains intervals from
 }
 ```
 
-| Field | Rule |
+</details>
+
+## Definitions
+
+- Give each condition a unique ID, a name and at least one member.
+- Set both times for an interval. Omit both for a whole recording. Use `layer` and `entity_id` together for one subject.
+- Map each behavior to one layer. List its states by run. Keep old revisions when you edit a definition.
+- Choose `time_share`, `bout_rate` (per minute) or `mean_duration` (seconds).
+- A contrast subtracts the first condition from the second. Omit it to show all conditions.
+
+## Pairwise tests
+
+Set `group_id` for every member or none. Without IDs, each recording counts as one unit.
+Reuse an ID only for repeated observations of the same unit.
+
+| Aggregation | Sample |
 | --- | --- |
-| condition_sets, annotations | Arrays with unique `id, revision` pairs. Revisions start at 1. A condition set can have a display `name` |
-| conditions | Two or more named conditions with distinct IDs. Each contains one or more members |
-| questions | Unique `question_id`, `title` and both versioned references |
-| measure | `time_share`, `bout_rate` (per observed minute), `mean_duration` (seconds per bout) |
-| members | `recording_id` required. Omit both time fields for a full recording. Use both `layer, entity_id` to restrict a subject. Times are clip seconds, start inclusive, end exclusive |
-| group_id | Experimental unit assigned by the analyst. Reuse across repeated measures of that unit only. Never infer identity from a slot number |
-| feature | Optional measurement column ID, e.g. `speed`. CSV includes means across observed and mapped states. |
-| criterion | Optional text defining which states count as the behavior. The picker shows mapped states if omitted |
-| annotations | One layer per behavior. One state list per clustering run. No mapping means undefined for that run |
-| contrast | Ordered condition IDs. Change is second minus first. With two conditions, the default follows their file order. With three or more, omission displays all conditions |
-| aggregation | `unit_mean` equal weights, `paired_group_mean` complete units across all conditions, `pooled_time` descriptive only |
+| unit_mean | Each unit has equal weight |
+| paired_group_mean | Units measured in every condition |
+| pooled_time | All observed time. No test. |
 
-The test unit is `group_id`, or `recording_id` if all group IDs are absent. Provide IDs for all members or none. [Pairwise tests](../../README.md#pairwise-tests) use the same units as the chart. Selecting a contrast does not change the sample or the Holm family.
+Matching IDs use paired sign flips. Separate groups use label permutations.
+For partial overlap, choose **Paired units**. Use at least two pairs or two units per group.
+The test assumes labels can be swapped if conditions have no effect.
+It uses the absolute difference in unit means.
+Above 65,536 possible assignments, it samples 9,999 with seed 1729.
 
-CSV exports include pooled statistics, `n_units`, `display_value` and `weighting`. Contrast fields are `from_value`, `to_value` and `change`. Time shares are fractions. Tests CSV uses percentage points for differences in time shares.
-
-Merge duplicate intervals within a condition for the same track. Flag conflicting overlap across mutually exclusive conditions.
-Report exclusions, valid duration and group count. Save edits as new revisions. Keep prior definitions while referenced by a result or comment.
-A [prediction](PREDICTION.md#schema-2) may reference either definition or neither.
+The matrix shows row minus column. Time shares differ in percentage points.
+Holm correction covers all condition pairs and methods for one question and measure.
+Filters preserve the sample and correction. **Tests CSV** exports raw and adjusted p-values.
 
 ## Comment target
 
-Fields added to the generated `anchor` in a [project memo](../INPUTS.md#workspace). Keep the exported panel, label, serialized target and view settings.
-The example points to the saved Brier score. For a single prediction use `case_id, split, fold, repeat` instead of `metric_id` as applicable.
+A [memo](../INPUTS.md#workspace) can point to a saved metric.
+For a case, use `case_id` and its split, fold and repeat.
 
 ```json
 {
@@ -83,7 +91,3 @@ The example points to the saved Brier score. For a single prediction use `case_i
   "split": "test"
 }
 ```
-
-Use the project ID from the memo file. Retain the selected report IDs and view settings in the thread.
-For an exploratory result, save its question, condition and annotation revisions, run IDs, measure and aggregation with the result.
-If a referenced result is missing, retain the comment with an unavailable target. Do not move it to a newer result.

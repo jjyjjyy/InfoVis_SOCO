@@ -1,13 +1,13 @@
 # Cluster relationships
 
-[Behavior table](../INPUTS.md#behavior)
+Use the [behavior table](../INPUTS.md#behavior).
 
-| Chart | Required observations |
+| View | Match within a recording |
 | --- | --- |
-| State transitions | Same recording, subject, layer and run. Previous end equals next start. |
-| Method match | Same recording, subject, layer and interval. Different run_id. |
-| Cross-layer | Same recording, run and interval. Different layer. |
-| Cluster similarity / centroid distance | At least one numeric column. |
+| State transitions | Same subject, layer and run. Adjacent windows only. |
+| Method match | Same subject, layer and interval across runs |
+| Cross-layer | Same run and interval across layers |
+| Similarity or centroid distance | One or more numeric columns |
 
 ```csv
 recording_id,entity_id,layer,start_s,end_s,run_id,state_id,speed,turn
