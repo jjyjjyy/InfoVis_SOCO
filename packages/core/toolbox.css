@@ -1,0 +1,95 @@
+.workbench {
+  --tools-width:156px;
+  display:grid;
+  grid-template-columns:var(--tools-width) minmax(0,1fr);
+  align-items:start;
+}
+.workbench main.page{min-width:0;margin-block:0}
+.library-open .workbench{display:none}
+.workbench.tools-compact{--tools-width:54px}
+#toolbox {
+  display:block;
+  position:sticky;
+  top:0;
+  z-index:13;
+  width:var(--tools-width);
+  align-self:start;
+  max-height:100dvh;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rule) transparent;
+  background:white;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  border-bottom-right-radius:12px;
+  padding:6px 7px 8px;
+  font-size:13px;
+}
+.tools-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 3px 5px 8px}
+.tools-heading strong{font-size:14px;font-weight:650}
+#toolbox svg{display:block;flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;pointer-events:none}
+#toggle-tools{width:30px;height:30px;color:var(--muted)}
+#toggle-tools svg{width:17px;height:17px}
+#tools-target{width:100%;font-size:12px;height:30px;padding:0 5px;appearance:auto;margin-bottom:6px}
+.tools-group{border-top:1px solid var(--grid);padding-block:9px 7px;display:grid;gap:2px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tools-group:last-child{padding-bottom:0}
+.tools-caption{grid-column:1/-1;letter-spacing:.07em;text-transform:uppercase;font-size:10.5px;font-weight:650;padding:0 8px 4px;color:var(--muted)}
+#toolbox .tool {
+  grid-column:1/-1;
+  height:35px;
+  font-size:12.5px;
+  font-weight:500;
+  gap:8px;
+  padding:0 8px;
+  justify-content:flex-start;
+  white-space:nowrap;
+  color:var(--ink);
+}
+#toolbox .tool:hover{background:var(--accent-soft);color:var(--deep)}
+#toolbox .tool[aria-disabled=true]{cursor:help;color:var(--muted);opacity:.64}
+#toolbox .tool[aria-disabled=true]:hover{background:var(--grid)}
+#toolbox .tool[aria-pressed=true]{background:var(--accent);color:white;font-weight:600}
+#toolbox kbd,#tool-hint kbd{font:inherit;font-size:11px;margin-left:auto;opacity:.73}
+#toolbox :is([data-tool=in],[data-tool=out]){grid-column:auto;justify-content:center;background:var(--page)}
+#toolbox :is([data-tool=in],[data-tool=out]) :is(span,kbd){display:none}
+#toolbox [data-tool=reset]{margin-top:2px}
+#toolbox [data-tool=memo]:not([aria-pressed=true]) svg{fill:var(--memo-bg)}
+#tool-hint {
+  pointer-events:none;
+  position:fixed;
+  z-index:60;
+  width:max-content;
+  max-width:min(252px,calc(100vw - 75px));
+  padding:10px 13px;
+  color:var(--ink);
+  border:1px solid var(--rule);
+  border-radius:9px;
+  background:white;
+  box-shadow:0 4px 16px rgb(var(--shadow) / 10%);
+  line-height:1.55;
+  font-size:12px;
+  word-break:keep-all;
+}
+#tool-hint strong{display:flex;align-items:center;font-size:13px;margin-bottom:3px}
+#tool-hint div{color:var(--muted)}
+#tool-hint kbd{padding:0 5px;border-radius:4px;background:var(--page);border:1px solid var(--rule)}
+.tile.tool-target > .tile-head{box-shadow:inset 3px 0 var(--accent);background:var(--accent-soft)}
+.tools-compact #toolbox :is(.tool,.tools-heading){padding-inline:0;justify-content:center}
+.tools-compact #toolbox :is(.tool span,.tool kbd,.tools-caption,.tools-heading strong,#tools-target){display:none}
+.tools-compact #toolbox .tools-group{grid-template-columns:1fr;gap:2px;padding-block:6px}
+.tools-compact #toggle-tools svg{transform:rotate(180deg)}
+.tools-compact #toolbox [data-tool=reset]{margin:0}
+.workbench :is(.filters,.layout-bar){max-width:100%;flex-wrap:wrap}
+@media(max-height:660px){
+  #toolbox .tool{height:30px}
+  .tools-group,.tools-compact #toolbox .tools-group{padding-block:4px}
+  #toolbox .tools-heading{padding-block:0 4px}
+}
+@media(max-width:760px){
+  .workbench{grid-template-columns:48px minmax(0,1fr)}
+  .workbench.tools-compact{--tools-width:48px}
+  .workbench:not(.tools-compact) #toolbox{box-shadow:5px 5px 18px rgb(var(--shadow) / 10%)}
+  #toolbox{padding-inline:5px}
+  .workbench .layout-bar{gap:4px}
+  .workbench .toolbar{position:static}
+}

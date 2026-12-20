@@ -1,0 +1,45 @@
+{
+  "id": "soco.clusters",
+  "name": "Cluster results & video",
+  "version": "1.0.0",
+  "sdk": "^1.0.0",
+  "description": "Explore the same observations in one or two models. Select points to inspect their movement.",
+  "type": "view",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments",
+      "features"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "pose",
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "png",
+      "svg"
+    ]
+  },
+  "key": "clusters",
+  "tab": "Cluster results & video",
+  "report": "Representative windows",
+  "chart": "scatter",
+  "title": "Cluster results & video",
+  "clips": {
+    "title": "Cluster results & replay",
+    "tab": "Cluster results & replay"
+  }
+}

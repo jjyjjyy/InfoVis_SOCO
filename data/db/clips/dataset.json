@@ -1,0 +1,282 @@
+{
+  "id": "oft-two-clips-v1",
+  "schema": 1,
+  "recordings": [
+    {
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "name": "clip-a",
+      "origin_us": 0,
+      "duration_us": 600000000,
+      "fps": 30
+    },
+    {
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "name": "clip-b",
+      "origin_us": 1066000000,
+      "duration_us": 600000000,
+      "fps": 30
+    }
+  ],
+  "features": {
+    "individual": [
+      {
+        "feature_id": "individual.speed",
+        "unit": "BL/s",
+        "index": 0
+      },
+      {
+        "feature_id": "individual.turn_rate",
+        "unit": "deg/s",
+        "index": 1
+      },
+      {
+        "feature_id": "individual.displacement",
+        "unit": "BL",
+        "index": 2
+      },
+      {
+        "feature_id": "individual.movement_extent",
+        "unit": "BL",
+        "index": 3
+      },
+      {
+        "feature_id": "individual.body_length",
+        "unit": "BL",
+        "index": 4
+      },
+      {
+        "feature_id": "individual.body_length_sd",
+        "unit": "BL",
+        "index": 5
+      },
+      {
+        "feature_id": "individual.distance_traveled",
+        "unit": "BL",
+        "index": "distance_traveled"
+      },
+      {
+        "feature_id": "individual.max_speed",
+        "unit": "BL/s",
+        "index": "max_speed"
+      },
+      {
+        "feature_id": "individual.jitter",
+        "unit": "% BL",
+        "index": "jitter"
+      },
+      {
+        "feature_id": "individual.speed_sd",
+        "unit": "BL/s",
+        "index": "speed_sd"
+      }
+    ],
+    "pair": [
+      {
+        "feature_id": "pair.distance",
+        "unit": "BL",
+        "index": 0
+      },
+      {
+        "feature_id": "pair.closing_speed",
+        "unit": "BL/s",
+        "index": 1
+      },
+      {
+        "feature_id": "pair.distance_sd",
+        "unit": "BL",
+        "index": 2
+      },
+      {
+        "feature_id": "pair.faster_speed",
+        "unit": "BL/s",
+        "index": 3
+      },
+      {
+        "feature_id": "pair.slower_speed",
+        "unit": "BL/s",
+        "index": 4
+      },
+      {
+        "feature_id": "pair.alignment",
+        "unit": "index",
+        "index": 5
+      },
+      {
+        "feature_id": "pair.movement_extent",
+        "unit": "BL",
+        "index": -1
+      },
+      {
+        "feature_id": "pair.distance_traveled",
+        "unit": "BL",
+        "index": "distance_traveled"
+      },
+      {
+        "feature_id": "pair.max_speed",
+        "unit": "BL/s",
+        "index": "max_speed"
+      },
+      {
+        "feature_id": "pair.jitter",
+        "unit": "% BL",
+        "index": "jitter"
+      },
+      {
+        "feature_id": "pair.mean_speed",
+        "unit": "BL/s",
+        "index": "mean_speed"
+      }
+    ],
+    "group": [
+      {
+        "feature_id": "group.spread",
+        "unit": "BL",
+        "index": 0
+      },
+      {
+        "feature_id": "group.mean_speed",
+        "unit": "BL/s",
+        "index": 1
+      },
+      {
+        "feature_id": "group.speed_sd",
+        "unit": "BL/s",
+        "index": 2
+      },
+      {
+        "feature_id": "group.spread_change",
+        "unit": "BL",
+        "index": 3
+      },
+      {
+        "feature_id": "group.closest_distance",
+        "unit": "BL",
+        "index": 4
+      },
+      {
+        "feature_id": "group.farthest_distance",
+        "unit": "BL",
+        "index": 5
+      },
+      {
+        "feature_id": "group.movement_extent",
+        "unit": "BL",
+        "index": -1
+      },
+      {
+        "feature_id": "group.distance_traveled",
+        "unit": "BL",
+        "index": "distance_traveled"
+      },
+      {
+        "feature_id": "group.max_speed",
+        "unit": "BL/s",
+        "index": "max_speed"
+      },
+      {
+        "feature_id": "group.jitter",
+        "unit": "% BL",
+        "index": "jitter"
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "oft-two-clips-v1/stgcn",
+      "name": "ST-GCN",
+      "description": "Ordered pose sequences",
+      "window_us": 1000000
+    },
+    {
+      "run_id": "oft-two-clips-v1/kmeans",
+      "name": "Window summary",
+      "description": "K-means on six features per second",
+      "window_us": 1000000
+    },
+    {
+      "run_id": "oft-two-clips-v1/gmm",
+      "name": "Gaussian mixture",
+      "description": "Each second classified independently from six features",
+      "window_us": 1000000
+    },
+    {
+      "run_id": "oft-two-clips-v1/hmm",
+      "name": "Temporal HMM",
+      "description": "Same Gaussian states, with transitions learned within recordings",
+      "window_us": 1000000
+    }
+  ],
+  "capabilities": [
+    "observations",
+    "cluster_assignments",
+    "features",
+    "pose"
+  ],
+  "step": 1,
+  "episodes": 2,
+  "count": 600,
+  "sets": {
+    "individual": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ]
+    ],
+    "pair": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "group": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ]
+  },
+  "tables": {
+    "datasets": 1,
+    "recordings": 2,
+    "clips": 2,
+    "entities": 22,
+    "entity_members": 40,
+    "streams": 2,
+    "events": 0,
+    "analysis_runs": 4,
+    "features": 31,
+    "observations": 13200,
+    "cluster_assignments": 52800,
+    "feature_values": 139200
+  }
+}

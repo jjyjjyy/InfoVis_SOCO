@@ -1,0 +1,407 @@
+{
+  "schema": 1,
+  "analysis_id": "phase-kmeans",
+  "title": "First vs last 2 min | Window summary",
+  "run_id": "oft-two-clips-v1/kmeans",
+  "model": "Window summary",
+  "layer": "group",
+  "states": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05"
+  ],
+  "conditions": [
+    {
+      "id": "A",
+      "name": "First 2 min"
+    },
+    {
+      "id": "B",
+      "name": "Last 2 min"
+    }
+  ],
+  "type": "comparison",
+  "parameters": {
+    "clip_s": 60,
+    "method": "Difference in means",
+    "analysis_unit": "One-minute intervals",
+    "direction": "Last 2 min - First 2 min"
+  },
+  "clips": [
+    {
+      "clip_id": "A1",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 0,
+      "end_s": 60,
+      "shares": [
+        0.08333333,
+        0.1,
+        0.51666667,
+        0.13333333,
+        0.16666667
+      ],
+      "values": {
+        "group.spread": 1.32606369,
+        "group.mean_speed": 1.04645356,
+        "group.speed_sd": 0.38332597,
+        "group.spread_change": 0.00125304,
+        "group.closest_distance": 1.07173543,
+        "group.farthest_distance": 3.28284539,
+        "group.movement_extent": 1.0385769,
+        "group.distance_traveled": 0.94180819,
+        "group.max_speed": 2.60695489,
+        "group.jitter": 3.49948635
+      }
+    },
+    {
+      "clip_id": "A2",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 60,
+      "end_s": 120,
+      "shares": [
+        0.16666667,
+        0.05,
+        0.28333333,
+        0.21666667,
+        0.28333333
+      ],
+      "values": {
+        "group.spread": 1.39945901,
+        "group.mean_speed": 1.16909713,
+        "group.speed_sd": 0.57223289,
+        "group.spread_change": -0.00930645,
+        "group.closest_distance": 0.97544768,
+        "group.farthest_distance": 3.52717241,
+        "group.movement_extent": 1.2993141,
+        "group.distance_traveled": 1.05218739,
+        "group.max_speed": 3.26147982,
+        "group.jitter": 4.09114012
+      }
+    },
+    {
+      "clip_id": "A9",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 480,
+      "end_s": 540,
+      "shares": [
+        0.28333333,
+        0.15,
+        0.33333333,
+        0.13333333,
+        0.1
+      ],
+      "values": {
+        "group.spread": 1.50030278,
+        "group.mean_speed": 0.92656349,
+        "group.speed_sd": 0.44980873,
+        "group.spread_change": -0.01603256,
+        "group.closest_distance": 1.13328935,
+        "group.farthest_distance": 3.61100179,
+        "group.movement_extent": 1.03509598,
+        "group.distance_traveled": 0.83390712,
+        "group.max_speed": 2.98488393,
+        "group.jitter": 3.51236767
+      }
+    },
+    {
+      "clip_id": "A10",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 540,
+      "end_s": 600,
+      "shares": [
+        0.21666667,
+        0.06666667,
+        0.36666667,
+        0.16666667,
+        0.18333333
+      ],
+      "values": {
+        "group.spread": 1.52327061,
+        "group.mean_speed": 0.95107899,
+        "group.speed_sd": 0.44638236,
+        "group.spread_change": 0.01948948,
+        "group.closest_distance": 1.03139294,
+        "group.farthest_distance": 3.79624128,
+        "group.movement_extent": 1.06318812,
+        "group.distance_traveled": 0.85597105,
+        "group.max_speed": 2.97599169,
+        "group.jitter": 3.64524586
+      }
+    },
+    {
+      "clip_id": "B1",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 0,
+      "end_s": 60,
+      "shares": [
+        0.15,
+        0,
+        0.83333333,
+        0.01666667,
+        0
+      ],
+      "values": {
+        "group.spread": 1.02660278,
+        "group.mean_speed": 0.3187779,
+        "group.speed_sd": 0.21844235,
+        "group.spread_change": -0.00927699,
+        "group.closest_distance": 0.9086276,
+        "group.farthest_distance": 2.58914881,
+        "group.movement_extent": 0.34060543,
+        "group.distance_traveled": 0.28690011,
+        "group.max_speed": 1.41457252,
+        "group.jitter": 1.96907639
+      }
+    },
+    {
+      "clip_id": "B2",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 60,
+      "end_s": 120,
+      "shares": [
+        0.41666667,
+        0.11666667,
+        0.36666667,
+        0.05,
+        0.05
+      ],
+      "values": {
+        "group.spread": 1.46816033,
+        "group.mean_speed": 0.55182564,
+        "group.speed_sd": 0.3269702,
+        "group.spread_change": 0.00907274,
+        "group.closest_distance": 0.96267771,
+        "group.farthest_distance": 3.77004835,
+        "group.movement_extent": 0.65771384,
+        "group.distance_traveled": 0.49664306,
+        "group.max_speed": 1.97560097,
+        "group.jitter": 2.380787
+      }
+    },
+    {
+      "clip_id": "B9",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 480,
+      "end_s": 540,
+      "shares": [
+        0.13333333,
+        0,
+        0.86666667,
+        0,
+        0
+      ],
+      "values": {
+        "group.spread": 0.98575141,
+        "group.mean_speed": 0.28318756,
+        "group.speed_sd": 0.16593438,
+        "group.spread_change": 0.00057642,
+        "group.closest_distance": 0.73155454,
+        "group.farthest_distance": 2.4829907,
+        "group.movement_extent": 0.29079087,
+        "group.distance_traveled": 0.2548688,
+        "group.max_speed": 1.12921774,
+        "group.jitter": 1.7890108
+      }
+    },
+    {
+      "clip_id": "B10",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 540,
+      "end_s": 600,
+      "shares": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "values": {
+        "group.spread": 0.75743856,
+        "group.mean_speed": 0.25062263,
+        "group.speed_sd": 0.1201127,
+        "group.spread_change": -0.00775495,
+        "group.closest_distance": 0.6765486,
+        "group.farthest_distance": 1.85701283,
+        "group.movement_extent": 0.20970194,
+        "group.distance_traveled": 0.22556036,
+        "group.max_speed": 0.93247213,
+        "group.jitter": 1.76405075
+      }
+    }
+  ],
+  "effects": [
+    {
+      "effect_id": "state-0",
+      "metric": "State share",
+      "unit": "pp",
+      "state_id": "G01",
+      "a": 20.41666675,
+      "b": 15.83333325,
+      "estimate": -4.5833335,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "state-1",
+      "metric": "State share",
+      "unit": "pp",
+      "state_id": "G02",
+      "a": 6.66666675,
+      "b": 5.41666675,
+      "estimate": -1.25,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "state-2",
+      "metric": "State share",
+      "unit": "pp",
+      "state_id": "G03",
+      "a": 50,
+      "b": 64.16666675,
+      "estimate": 14.16666675,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "state-3",
+      "metric": "State share",
+      "unit": "pp",
+      "state_id": "G04",
+      "a": 10.41666675,
+      "b": 7.5,
+      "estimate": -2.91666675,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "state-4",
+      "metric": "State share",
+      "unit": "pp",
+      "state_id": "G05",
+      "a": 12.5,
+      "b": 7.08333325,
+      "estimate": -5.41666675,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.spread",
+      "metric": "spread",
+      "unit": "BL",
+      "a": 1.30507145,
+      "b": 1.19169084,
+      "estimate": -0.11338061,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.mean_speed",
+      "metric": "mean speed",
+      "unit": "BL/s",
+      "a": 0.77153856,
+      "b": 0.60286317,
+      "estimate": -0.16867539,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.speed_sd",
+      "metric": "speed sd",
+      "unit": "BL/s",
+      "a": 0.37524285,
+      "b": 0.29555954,
+      "estimate": -0.07968331,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.spread_change",
+      "metric": "spread change",
+      "unit": "BL",
+      "a": -0.00206442,
+      "b": -0.0009304,
+      "estimate": 0.00113401,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.closest_distance",
+      "metric": "closest distance",
+      "unit": "BL",
+      "a": 0.9796221,
+      "b": 0.89319636,
+      "estimate": -0.08642575,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.farthest_distance",
+      "metric": "farthest distance",
+      "unit": "BL",
+      "a": 3.29230374,
+      "b": 2.93681165,
+      "estimate": -0.35549209,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.movement_extent",
+      "metric": "movement extent",
+      "unit": "BL",
+      "a": 0.83405257,
+      "b": 0.64969423,
+      "estimate": -0.18435834,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.distance_traveled",
+      "metric": "distance traveled",
+      "unit": "BL",
+      "a": 0.69438469,
+      "b": 0.54257683,
+      "estimate": -0.15180785,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.max_speed",
+      "metric": "max speed",
+      "unit": "BL/s",
+      "a": 2.31465205,
+      "b": 2.00564137,
+      "estimate": -0.30901068,
+      "n_A": 4,
+      "n_B": 4
+    },
+    {
+      "effect_id": "group.jitter",
+      "metric": "jitter",
+      "unit": "% BL",
+      "a": 2.98512246,
+      "b": 2.67766877,
+      "estimate": -0.30745369,
+      "n_A": 4,
+      "n_B": 4
+    }
+  ]
+}

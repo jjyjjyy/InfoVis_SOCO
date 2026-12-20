@@ -1,0 +1,35 @@
+{
+  "id": "soco.spatial",
+  "name": "Spatial occupancy",
+  "version": "2.0.0",
+  "sdk": "^1.0.0",
+  "description": "Map the midpoint position of each window. Select an arena cell to review the matching moments.",
+  "type": "tool",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "pose",
+      "observations"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "pose",
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "csv"
+    ]
+  },
+  "owner": "details"
+}

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>behaviall | Cluster results</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/workspace.css">
+  <link rel="stylesheet" href="src/dock.css">
+  <link rel="stylesheet" href="src/relationships.css">
+  <link rel="stylesheet" href="src/clips.css">
+  <script src="src/startup.js"></script>
+  <script defer src="data/clips/index.js"></script>
+  <script defer src="data/clips/tsne.js"></script>
+  <script defer src="src/dataset.js"></script>
+  <script defer src="src/clips.js"></script>
+  <script defer src="src/stats.js"></script>
+  <link rel="stylesheet" href="packages/core/modules.css">
+  <script defer src="registry/builtins.js"></script>
+  <script defer src="packages/data/store.js"></script>
+  <script defer src="packages/core/registry.js"></script>
+  <script defer src="packages/core/zip.js"></script>
+  <script defer src="packages/data/windows.js"></script>
+  <script defer src="src/compare.js"></script>
+  <script defer src="src/analysis.js"></script>
+  <script defer src="src/navigation.js"></script>
+  <script defer src="src/projection.js"></script>
+  <script defer src="src/charts.js"></script>
+  <script defer src="src/pose.js"></script>
+  <script defer src="src/summary.js"></script>
+  <script defer src="src/interaction.js"></script>
+  <script defer src="src/report.js"></script>
+  <script defer src="src/inspect.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/clip-video.js"></script>
+  <script defer src="src/links.js"></script>
+  <script defer src="src/relation-view.js"></script>
+  <script defer src="src/relation-report.js"></script>
+  <script defer src="src/review.js"></script>
+  <script defer src="src/timeline.js"></script>
+  <script defer src="src/layer-mode.js"></script>
+  <script defer src="src/layer-view.js"></script>
+  <script defer src="src/samples.js"></script>
+  <script defer src="src/app.js"></script>
+  <script defer src="packages/sdk/bridge.js"></script>
+  <script defer src="packages/core/manager.js"></script>
+  <script defer src="src/layout.js"></script>
+  <script defer src="src/panels.js"></script>
+  <script defer src="src/panel-drag.js"></script>
+  <script defer src="src/panel-resize.js"></script>
+  <link rel="stylesheet" href="src/study/overview.css">
+  <script defer src="packages/data/result-match.js"></script>
+  <script defer src="src/study/overview.js"></script>
+  <script defer src="packages/core/analysis-tools.js"></script>
+  <script defer src="src/dock.js"></script>
+  <script defer src="src/session.js"></script>
+  <script defer src="packages/core/module-preview.js"></script>
+  <script defer src="packages/core/library.js"></script>
+  <link rel="stylesheet" href="packages/core/memos.css">
+  <script defer src="packages/core/memo-store.js"></script>
+  <script defer src="packages/core/memo-anchors.js"></script>
+  <script defer src="packages/core/memo-pins.js"></script>
+  <script defer src="packages/core/memos.js"></script>
+  <link rel="stylesheet" href="packages/core/toolbox.css">
+  <script defer src="packages/core/toolbox.js"></script>
+  <link rel="stylesheet" href="src/layers.css">
+  <link rel="stylesheet" href="src/study/study.css">
+  <link rel="stylesheet" href="src/study/projects.css">
+  <script defer src="packages/data/observations.js"></script>
+  <script defer src="packages/data/folder.js"></script>
+  <script defer src="packages/data/pose.js"></script>
+  <script defer src="packages/data/recordings.js"></script>
+  <script defer src="packages/data/contrast.js"></script>
+  <script defer src="packages/data/result-schema.js"></script>
+  <script defer src="packages/data/prediction.js"></script>
+  <script defer src="packages/data/analyses.js"></script>
+  <script defer src="data/clips/analyses.js"></script>
+  <script defer src="packages/data/context.js"></script>
+  <script defer src="packages/data/questions.js"></script>
+  <script defer src="packages/data/condition-tests.js"></script>
+  <script defer src="packages/data/assets.js"></script>
+  <script defer src="packages/data/project-memos.js"></script>
+  <script defer src="packages/data/project-workspace.js"></script>
+  <script defer src="packages/data/bundle.js"></script>
+  <script defer src="packages/data/storage.js"></script>
+  <script defer src="packages/data/archive.js"></script>
+  <script defer src="src/study/ui.js"></script>
+  <script defer src="src/study/project-state.js"></script>
+  <script defer src="src/study/editor.js"></script>
+  <script defer src="src/study/import.js"></script>
+  <script defer src="packages/data/project.js"></script>
+  <script defer src="src/study/source.js"></script>
+  <script defer src="src/study/scene.js"></script>
+  <script defer src="src/study/review.js"></script>
+  <link rel="stylesheet" href="src/study/saved.css">
+  <script defer src="src/study/result-details.js"></script>
+  <script defer src="src/study/saved-chart.js"></script>
+  <link rel="stylesheet" href="src/study/paired.css">
+  <script defer src="src/study/paired.js"></script>
+  <script defer src="src/study/custom.js"></script>
+  <link rel="stylesheet" href="src/study/questions.css">
+  <script defer src="src/study/question-charts.js"></script>
+  <script defer src="src/study/condition-inference.js"></script>
+  <script defer src="src/study/annotations.js"></script>
+  <script defer src="src/study/experiment-editor.js"></script>
+  <script defer src="src/study/experiments.js"></script>
+  <script defer src="src/study/questions.js"></script>
+  <link rel="stylesheet" href="src/study/results.css">
+  <script defer src="src/study/prediction-charts.js"></script>
+  <script defer src="src/study/prediction.js"></script>
+  <script defer src="src/study/saved.js"></script>
+  <script defer src="src/study/workspace.js"></script>
+</head>
+<body class="choose-data">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="previous" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="project-folder" viewBox="0 0 24 24"><path d="M2.5 18V5a1.5 1.5 0 0 1 1.5-1.5h5L12 7h8a1.5 1.5 0 0 1 1.5 1.5V11M2.5 18l2-7h18l-2.5 9H4a1.5 1.5 0 0 1-1.5-2Z"/></symbol>
+    <symbol id="project-new" viewBox="0 0 24 24"><path d="M12 20H4a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 4 3.5h5L12 7h8a1.5 1.5 0 0 1 1.5 1.5V12M18 14v8m-4-4h8"/></symbol>
+    <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7Z" fill="currentColor"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7Z" fill="currentColor"/></symbol>
+    <symbol id="memo-icon" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5.5 3v-3a2 2 0 0 1-1.5-2V6a2 2 0 0 1 2-2zM7.5 9h9M7.5 13h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="one" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="two" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3.4"/><circle cx="19" cy="12" r="3.4"/><path d="M9 12h6"/></symbol>
+    <symbol id="four" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12-6v6M9 6h6M9 18h6"/></symbol>
+    <symbol id="mod-transitions" viewBox="0 0 24 24"><path d="M4 6h10m-3-3 3 3-3 3M4 18h16m-3-3 3 3-3 3M5 6v12"/></symbol>
+    <symbol id="mod-signals" viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 3-13 2 4h3"/></symbol>
+    <symbol id="mod-spatial" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/></symbol>
+    <symbol id="mod-profile" viewBox="0 0 24 24"><path d="M3 21h18M6 16V9m6 7V4m6 12v-5"/></symbol>
+    <symbol id="mod-clusters" viewBox="0 0 24 24"><path d="M5 5h2v2H5zM10 9h2v2h-2zM6 14h2v2H6zM15 14h2v2h-2zM18 9h2v2h-2zM14 18h2v2h-2z"/></symbol>
+    <symbol id="mod-details" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4m6 2v4m-7 2v4"/></symbol>
+    <symbol id="mod-relationships" viewBox="0 0 24 24"><path d="M4 4h4v4H4zM15 4h4v4h-4zM10 16h4v4h-4zM8 6h7M6 8l6 8 5-8"/></symbol>
+    <symbol id="mod-analysis" viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7z"/></symbol>
+    <symbol id="mod-review" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM10 9l5 3-5 3z"/></symbol>
+  </svg>
+  <header>
+    <div class="page top">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M8 8 23 6M8 8l1 17m0 0 15-5m0 0L8 8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <circle cx="8" cy="8" r="5.6"/><circle cx="23" cy="6" r="4.1"/><circle cx="9" cy="25" r="4.4"/><circle cx="24" cy="20" r="6.3" fill="var(--focus)"/>
+        </svg>
+        behaviall
+      </div>
+      <nav aria-label="Analysis views"></nav>
+      <div class="utilities">
+        <span class="dataset-note" id="dataset"></span>
+        <button id="study-data" class="light" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#project-folder"/></svg><span>Project<small id="project-status" hidden></small></span></button>
+        <button id="memos" class="light" aria-controls="memo-rail" aria-expanded="false" title="Browse memos | Ctrl+Alt+M to write"><svg class="icon"><use href="#memo-icon"/></svg>Memos<span id="memo-count" hidden></span></button>
+        <button id="session" class="light">Session</button>
+      </div>
+    </div>
+  </header>
+<section id="library" class="page" aria-label="Module library" hidden>
+    <div class="library-head">
+      <div><h1>Analysis modules</h1><p id="module-context"></p></div>
+      <div class="library-tools">
+        <button id="workspace-home" class="light">Back to analysis</button>
+        <button id="module-import" class="light">Install from ZIP</button>
+        <input type="file" id="module-file" accept=".zip,application/zip" hidden>
+        <div class="library-filters" role="group" aria-label="Module collection">
+          <button data-collection="browse">Available</button>
+          <button data-collection="installed">Installed (<span id="module-count"></span>)</button>
+        </div>
+      </div>
+    </div>
+    <div class="library-panes">
+      <div id="module-list" role="group" aria-label="Available modules"></div>
+      <div class="library-main">
+        <div id="module-detail"></div>
+        <div role="status" id="module-message"></div>
+        <div id="module-info"></div>
+      </div>
+    </div>
+  </section>
+  <main class="page">
+    <section class="toolbar">
+      <div>
+        <h1 id="title">Cluster results</h1>
+        <p id="scope"></p>
+      </div>
+      <div class="filters">
+        <div class="layers" aria-label="Focus layer" role="group">
+          <button data-layer="individual"><svg class="icon"><use href="#one"/></svg>Individual</button>
+          <button data-layer="pair"><svg class="icon"><use href="#two"/></svg>Pair</button>
+          <button data-layer="group"><svg class="icon"><use href="#four"/></svg>Group</button>
+        </div>
+        <label class="select"><select id="subject" aria-label="Focal subjects"></select><svg class="icon"><use href="#chevron"/></svg></label>
+        <div class="mode-picker" role="group" aria-label="Comparison mode">
+          <button id="mode-single" aria-pressed="true">Single</button>
+          <button id="compare" aria-pressed="false" title="Compare two models in one layer">Compare models</button>
+          <button id="compare-layers" aria-pressed="false">Compare layers</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="study-fields" class="study" hidden aria-label="Observation settings">
+      <div class="st-line">
+        <label for="st-recording">Recording<select id="st-recording"></select></label>
+        <label for="axis-x">X axis<select id="axis-x"></select></label>
+        <label for="axis-y">Y axis<select id="axis-y"></select></label>
+        <span id="study-coverage"></span>
+        <details id="study-media" hidden><summary></summary><div class="st-scroll"></div></details>
+      </div>
+    </section>
+    <section class="scope-bar" aria-label="Linked sample">
+      <div class="sample-actions">
+        <strong id="sample-size"></strong>
+        <button id="all-windows" class="light">Reset sample</button>
+        <button id="reset-choice" class="light" hidden aria-keyshortcuts="Escape" aria-label="Clear selection"><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Clear selection <kbd>Esc</kbd></button>
+        <button id="apply-sample" class="action" title="Limit the three cluster tabs to these times. Saved analyses keep their original sample.">Filter across tabs</button>
+        <button id="memo-selection" class="light" hidden><svg class="icon"><use href="#memo-icon"/></svg>Add memo</button>
+        <button id="inspect" class="light">Inspect rows</button>
+      </div>
+      <span id="view-hint"></span>
+    </section>
+    <section id="analysis-tools" aria-label="Analysis modules" hidden>
+      <span class="analysis-hint"></span>
+      <button id="modules" class="light" aria-expanded="false" aria-controls="library" hidden>Manage modules</button>
+    </section>
+    <section id="condition-tools" class="study" hidden aria-label="Conditions"></section>
+    <section id="analysis-start" role="tabpanel" aria-label="Project results" hidden></section>
+    <section id="query" aria-label="Chart settings"></section>
+    <section id="study-view" class="study" hidden aria-label="Results"></section>
+    <div class="workspace">
+      <section class="panel comparison" aria-label="Analysis results">
+        <div class="methods">
+          <div class="method" id="first"></div>
+          <button id="swap-methods" hidden class="round" aria-label="Swap analyses" title="Swap analyses"><svg class="icon"><use href="#swap"/></svg></button>
+          <div class="method" id="second" hidden></div>
+          <div class="method" id="third" hidden></div>
+        </div>
+        <div id="model-context" hidden>Compare the same windows. Matching IDs and colors can represent different behaviors.</div>
+        <div id="sample-stats" aria-label="Window statistics" hidden></div>
+        <div id="plot-tools" hidden></div>
+        <div class="chart-row">
+          <div id="chart-a" class="chart"></div>
+          <div id="chart-b" hidden class="chart"></div>
+          <div id="chart-c" hidden class="chart"></div>
+        </div>
+        <section id="selection-split" aria-label="Selected windows by cluster in the other analysis" hidden></section>
+        <div id="layer-shares" hidden></div>
+        <div class="chart-tools">
+          <span id="layer-hint" hidden></span>
+          <div id="legend" aria-label="Legend"></div>
+          <div id="options"></div>
+          <details id="save">
+            <summary class="small-btn" title="Save chart" aria-label="Save chart"><svg class="icon"><use href="#download"/></svg></summary>
+            <div class="menu">
+              <button data-format="svg">Save SVG</button>
+              <button data-format="png">Save PNG</button>
+              <button data-format="both">PNG + SVG</button>
+            </div>
+          </details>
+        </div>
+        <div id="save-error" role="alert" hidden></div>
+        <div id="finding"></div>
+        <div id="point-stats" role="status"></div>
+      </section>
+
+      <aside>
+        <section class="panel preview">
+          <div class="section-head">
+            <strong id="clip-name"></strong>
+            <label class="select flat" hidden>
+              <select id="display" aria-label="Recording view">
+                <option value="overlay">Video + skeleton</option>
+                <option value="video">Video</option>
+                <option value="pose">Skeleton</option>
+              </select><svg class="icon"><use href="#chevron"/></svg>
+            </label>
+            <span id="interval"></span><button class="action" id="play-preview">Play</button>
+          </div>
+          <div id="pose" data-display="pose">
+            <video id="movie" muted playsinline preload="auto" aria-label="Local recording"></video>
+            <div id="skeleton"></div>
+            <span id="video-status" role="status" hidden></span>
+          </div>
+          <section id="clip-review" hidden aria-label="Transition replay"></section>
+          <div class="media-meta">
+            <label><input type="checkbox" id="path" checked>Motion trail</label>
+            <span id="frame"></span>
+            <button id="link-pose" hidden class="light">Link pose CSV</button>
+            <input type="file" id="pose-file" accept=".csv,text/csv" hidden>
+            <button id="link-clips" class="light" title="Attach a local video for this recording">Link video</button>
+            <input hidden type="file" id="clip-files" accept=".webm" multiple>
+            <button class="light" id="enlarge" aria-pressed="false">Enlarge</button>
+          </div>
+          <div class="video-recovery"><span id="play-error" role="status" hidden></span><button class="light" id="retry-video" hidden>Retry video</button></div>
+          <small id="clip-message" role="status" hidden></small>
+          <div id="measurements"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel timeline" aria-label="Recording timeline">
+      <button type="button" id="mini-replay" title="Show full replay" aria-label="Show full replay"><canvas aria-hidden="true"></canvas><span aria-hidden="true"></span></button>
+      <div class="playbar">
+        <div class="transport">
+          <button class="small-btn" id="before" aria-label="Previous window" title="Previous window"><svg class="icon"><use href="#back"/></svg></button>
+          <button class="round" id="toggle" aria-label="Play"><svg class="icon"><use href="#play"/></svg></button>
+          <button class="small-btn" id="after" aria-label="Next window" title="Next window"><svg class="icon"><use href="#forward"/></svg></button>
+          <output id="clock"></output>
+          <label class="select flat"><select id="rate" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><svg class="icon"><use href="#chevron"/></svg></label>
+        </div>
+        <div class="navigation">
+          <label class="select"><select id="episode" aria-label="Recording"></select><svg class="icon"><use href="#chevron"/></svg></label>
+          <div class="matches" hidden>
+            <span id="match-count"></span>
+            <button class="small-btn" id="prev-match"><svg class="icon"><use href="#previous"/></svg></button>
+            <button class="small-btn" id="next-match"><svg class="icon"><use href="#next"/></svg></button>
+            <button class="small-btn" id="clear-match" aria-label="Clear selection" title="Clear selection" hidden><svg class="icon"><use href="#close"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-body">
+        <div id="track-names"></div>
+        <div class="track-area">
+          <button id="midpoint" title="Jump to the midpoint"></button>
+          <div id="periods"></div>
+          <div id="ribbons"></div>
+          <div id="ticks"></div>
+          <span id="snap-guide" aria-hidden="true" hidden><span></span></span>
+          <span id="cursor"></span>
+          <input type="range" id="seek" min="0" step="0.1" aria-label="Recording time in seconds">
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="report" aria-label="Statistics"></section>
+  </main>
+  <dialog id="study-dialog" class="study" aria-labelledby="study-heading"></dialog>
+  <dialog id="rows" aria-labelledby="rows-title">
+    <div class="section-head"><h2 id="rows-title">Source windows</h2><button class="small-btn" data-close="rows" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div id="rows-body"></div>
+  </dialog>
+  <dialog id="notebook" aria-labelledby="session-title">
+    <div class="section-head"><h2 id="session-title">Session</h2><button class="small-btn" data-close="notebook" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="session-body">
+      <p>Save a view here, then use Project &gt; Manage files to save the workspace.</p>
+      <textarea id="note" maxlength="500" rows="3" placeholder="Note for this view" aria-label="Note for this view"></textarea>
+      <div class="session-actions">
+        <button id="bookmark" class="action">Save view</button>
+        <button id="export-session" class="light">Export JSON</button>
+        <label class="light">Import JSON<input type="file" id="import-session" accept=".json" hidden></label>
+      </div>
+      <p id="storage" role="status"></p>
+      <div id="bookmarks"></div>
+    </div>
+  </dialog>
+  <div id="tip" hidden></div>
+  <noscript>Enable JavaScript to explore the recordings.</noscript>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "id": "soco.profile",
+  "name": "State profile",
+  "version": "2.0.0",
+  "sdk": "^1.0.0",
+  "description": "Compare sample size and mean features across states. Check the results against the Parquet tables.",
+  "type": "tool",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments",
+      "features"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "pose",
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "csv"
+    ]
+  },
+  "owner": "details"
+}

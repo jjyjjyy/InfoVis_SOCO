@@ -1,0 +1,4 @@
+registry/** text eol=lf
+modules/** text eol=lf
+data/clips/** text eol=lf
+*.parquet binary

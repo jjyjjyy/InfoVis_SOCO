@@ -1,0 +1,20 @@
+{
+  "name": "soco-compare",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "modules/*"
+  ],
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "registry": "node tools/build.cjs --registry",
+    "serve": "python tools/serve.py",
+    "check:release": "node tools/release.cjs",
+    "snapshot": "node tools/release.cjs --snapshot"
+  },
+  "devDependencies": {
+    "@duckdb/duckdb-wasm": "1.29.0",
+    "esbuild": "0.25.10"
+  }
+}

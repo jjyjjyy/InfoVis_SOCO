@@ -1,0 +1,32 @@
+{
+  "id": "soco.conditions",
+  "name": "Condition comparison",
+  "version": "1.4.0",
+  "minimum_version": "1.4.0",
+  "sdk": "^1.0.0",
+  "description": "Compare behavior across conditions, inspect pairwise tests and review saved estimates.",
+  "type": "dashboard",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "png",
+      "svg"
+    ]
+  },
+  "question": "How do behavior and movement differ across conditions?",
+  "result_type": "comparison"
+}

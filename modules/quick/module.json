@@ -1,0 +1,40 @@
+{
+  "id": "soco.quick",
+  "name": "Quick analysis",
+  "version": "1.3.0",
+  "minimum_version": "1.3.0",
+  "sdk": "^1.0.0",
+  "description": "Optional browser calculations for custom groups, time intervals and quick prediction checks.",
+  "type": "dashboard",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "csv"
+    ]
+  },
+  "question": "Explore new labels without changing saved results.",
+  "sources": [
+    "labels.js",
+    "results.js",
+    "chart.js",
+    "index.js"
+  ],
+  "shared": [
+    "predict",
+    "exchange"
+  ]
+}

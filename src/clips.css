@@ -1,0 +1,14 @@
+.dataset-note,.clip-scope { font-size:12px; color:var(--muted); align-self:center; }
+.clip-comparison { overflow:auto; font-size:13px; }
+.clip-comparison table { width:100%; min-width:410px; font-variant-numeric:tabular-nums; }
+.clip-comparison th { position:sticky; top:0; background:white; }
+.clip-comparison td,.clip-comparison th { text-align:right; padding:4px 10px; }
+.clip-comparison td:first-child,.clip-comparison th:first-child { text-align:left; }
+.clip-comparison button { font-size:13px; padding:3px 0; }
+.clip-comparison .chosen-feature td { background:var(--accent-soft); color:var(--accent); font-weight:650; }
+#clip-name { font-size:14px; }
+#clip-message { padding:4px 12px; color:var(--muted); }
+#link-clips { font-size:12px; padding:3px 6px; }
+.preview .media-meta { flex-wrap:wrap; gap:5px; }
+#pose { background:var(--page); }
+@media(max-width:790px) { .dataset-note { display:none; } }

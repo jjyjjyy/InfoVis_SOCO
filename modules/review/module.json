@@ -1,0 +1,35 @@
+{
+  "id": "soco.review",
+  "name": "Skeleton replay",
+  "version": "1.0.0",
+  "sdk": "^1.0.0",
+  "description": "Inspect synchronized keypoints and motion trails. Video is optional.",
+  "type": "media",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "pose"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": false,
+    "export": []
+  },
+  "key": "review",
+  "tab": "Skeleton",
+  "report": "",
+  "chart": null,
+  "title": "Video & skeleton"
+}

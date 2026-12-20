@@ -1,0 +1,798 @@
+{
+  "schema": 1,
+  "analysis_id": "source-gmm",
+  "title": "Recording identity / State shares | Gaussian mixture",
+  "run_id": "oft-two-clips-v1/gmm",
+  "model": "Gaussian mixture",
+  "layer": "group",
+  "states": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05"
+  ],
+  "conditions": [
+    {
+      "id": "A",
+      "name": "Condition 1"
+    },
+    {
+      "id": "B",
+      "name": "Condition 2"
+    }
+  ],
+  "type": "classification",
+  "parameters": {
+    "target": "Recording identity",
+    "clip_s": 30,
+    "features": "State shares",
+    "method": "L2 logistic regression",
+    "validation": "Five chronological folds per recording. One adjacent clip excluded on either side of the test block."
+  },
+  "metrics": {
+    "balanced_accuracy": 0.8
+  },
+  "clips": [
+    {
+      "clip_id": "A1",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 0,
+      "end_s": 30,
+      "shares": [
+        0.06666667,
+        0.13333333,
+        0.46666667,
+        0.13333333,
+        0.2
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.41902752,
+      "fold": 1
+    },
+    {
+      "clip_id": "A2",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 30,
+      "end_s": 60,
+      "shares": [
+        0,
+        0.2,
+        0.2,
+        0.16666667,
+        0.43333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.19932575,
+      "fold": 1
+    },
+    {
+      "clip_id": "A3",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 60,
+      "end_s": 90,
+      "shares": [
+        0.06666667,
+        0.33333333,
+        0.16666667,
+        0.06666667,
+        0.36666667
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.21019567,
+      "fold": 1
+    },
+    {
+      "clip_id": "A4",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 90,
+      "end_s": 120,
+      "shares": [
+        0,
+        0.1,
+        0.23333333,
+        0.16666667,
+        0.5
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.2036085,
+      "fold": 1
+    },
+    {
+      "clip_id": "A5",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 120,
+      "end_s": 150,
+      "shares": [
+        0.06666667,
+        0.23333333,
+        0.16666667,
+        0.1,
+        0.43333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.17985071,
+      "fold": 2
+    },
+    {
+      "clip_id": "A6",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 150,
+      "end_s": 180,
+      "shares": [
+        0.1,
+        0.2,
+        0.23333333,
+        0.13333333,
+        0.33333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.25622502,
+      "fold": 2
+    },
+    {
+      "clip_id": "A7",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 180,
+      "end_s": 210,
+      "shares": [
+        0.03333333,
+        0.36666667,
+        0.1,
+        0.26666667,
+        0.23333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.17486045,
+      "fold": 2
+    },
+    {
+      "clip_id": "A8",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 210,
+      "end_s": 240,
+      "shares": [
+        0,
+        0.3,
+        0.36666667,
+        0.06666667,
+        0.26666667
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.23838998,
+      "fold": 2
+    },
+    {
+      "clip_id": "A9",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 240,
+      "end_s": 270,
+      "shares": [
+        0.13333333,
+        0.16666667,
+        0.23333333,
+        0.13333333,
+        0.33333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.29438784,
+      "fold": 3
+    },
+    {
+      "clip_id": "A10",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 270,
+      "end_s": 300,
+      "shares": [
+        0.1,
+        0.33333333,
+        0.13333333,
+        0.26666667,
+        0.16666667
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.27440655,
+      "fold": 3
+    },
+    {
+      "clip_id": "A11",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 300,
+      "end_s": 330,
+      "shares": [
+        0.06666667,
+        0.4,
+        0.16666667,
+        0.13333333,
+        0.23333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.21863836,
+      "fold": 3
+    },
+    {
+      "clip_id": "A12",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 330,
+      "end_s": 360,
+      "shares": [
+        0.1,
+        0.13333333,
+        0.23333333,
+        0.23333333,
+        0.3
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.30130295,
+      "fold": 3
+    },
+    {
+      "clip_id": "A13",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 360,
+      "end_s": 390,
+      "shares": [
+        0.13333333,
+        0.2,
+        0.26666667,
+        0.06666667,
+        0.33333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.31563008,
+      "fold": 4
+    },
+    {
+      "clip_id": "A14",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 390,
+      "end_s": 420,
+      "shares": [
+        0.13333333,
+        0.2,
+        0.5,
+        0.1,
+        0.06666667
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.55143964,
+      "fold": 4
+    },
+    {
+      "clip_id": "A15",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 420,
+      "end_s": 450,
+      "shares": [
+        0.33333333,
+        0.23333333,
+        0.16666667,
+        0.13333333,
+        0.13333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.57232992,
+      "fold": 4
+    },
+    {
+      "clip_id": "A16",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 450,
+      "end_s": 480,
+      "shares": [
+        0.33333333,
+        0.26666667,
+        0.16666667,
+        0.06666667,
+        0.16666667
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.52709049,
+      "fold": 4
+    },
+    {
+      "clip_id": "A17",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 480,
+      "end_s": 510,
+      "shares": [
+        0.13333333,
+        0.3,
+        0.06666667,
+        0.36666667,
+        0.13333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.44750523,
+      "fold": 5
+    },
+    {
+      "clip_id": "A18",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 510,
+      "end_s": 540,
+      "shares": [
+        0,
+        0.23333333,
+        0.43333333,
+        0.1,
+        0.23333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.278821,
+      "fold": 5
+    },
+    {
+      "clip_id": "A19",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 540,
+      "end_s": 570,
+      "shares": [
+        0.13333333,
+        0.3,
+        0.26666667,
+        0.06666667,
+        0.23333333
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.34189261,
+      "fold": 5
+    },
+    {
+      "clip_id": "A20",
+      "condition": "A",
+      "recording_id": "oft-two-clips-v1/clip-a",
+      "entity_id": "oft-two-clips-v1/clip-a/group/0-1-2-3",
+      "start_s": 570,
+      "end_s": 600,
+      "shares": [
+        0.13333333,
+        0.13333333,
+        0.23333333,
+        0.23333333,
+        0.26666667
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.38903095,
+      "fold": 5
+    },
+    {
+      "clip_id": "B1",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 0,
+      "end_s": 30,
+      "shares": [
+        0.63333333,
+        0,
+        0.3,
+        0.03333333,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.82129752,
+      "fold": 1
+    },
+    {
+      "clip_id": "B2",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 30,
+      "end_s": 60,
+      "shares": [
+        0.23333333,
+        0,
+        0.73333333,
+        0,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.71303386,
+      "fold": 1
+    },
+    {
+      "clip_id": "B3",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 60,
+      "end_s": 90,
+      "shares": [
+        0.36666667,
+        0.13333333,
+        0.26666667,
+        0.2,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.65826546,
+      "fold": 1
+    },
+    {
+      "clip_id": "B4",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 90,
+      "end_s": 120,
+      "shares": [
+        0.43333333,
+        0.16666667,
+        0.16666667,
+        0.2,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.6636764,
+      "fold": 1
+    },
+    {
+      "clip_id": "B5",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 120,
+      "end_s": 150,
+      "shares": [
+        0.56666667,
+        0.13333333,
+        0.06666667,
+        0.23333333,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.69673056,
+      "fold": 2
+    },
+    {
+      "clip_id": "B6",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 150,
+      "end_s": 180,
+      "shares": [
+        0.33333333,
+        0.1,
+        0.03333333,
+        0.43333333,
+        0.1
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.47238875,
+      "fold": 2
+    },
+    {
+      "clip_id": "B7",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 180,
+      "end_s": 210,
+      "shares": [
+        0.2,
+        0.16666667,
+        0.3,
+        0.26666667,
+        0.06666667
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.47622366,
+      "fold": 2
+    },
+    {
+      "clip_id": "B8",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 210,
+      "end_s": 240,
+      "shares": [
+        0.36666667,
+        0.3,
+        0,
+        0.33333333,
+        0
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.46354435,
+      "fold": 2
+    },
+    {
+      "clip_id": "B9",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 240,
+      "end_s": 270,
+      "shares": [
+        0.16666667,
+        0.23333333,
+        0.3,
+        0.2,
+        0.1
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.43934301,
+      "fold": 3
+    },
+    {
+      "clip_id": "B10",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 270,
+      "end_s": 300,
+      "shares": [
+        0.33333333,
+        0.1,
+        0.16666667,
+        0.4,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.61519014,
+      "fold": 3
+    },
+    {
+      "clip_id": "B11",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 300,
+      "end_s": 330,
+      "shares": [
+        0.36666667,
+        0.16666667,
+        0.1,
+        0.26666667,
+        0.1
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.53422977,
+      "fold": 3
+    },
+    {
+      "clip_id": "B12",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 330,
+      "end_s": 360,
+      "shares": [
+        0.5,
+        0.16666667,
+        0.26666667,
+        0.03333333,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.71185592,
+      "fold": 3
+    },
+    {
+      "clip_id": "B13",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 360,
+      "end_s": 390,
+      "shares": [
+        0.43333333,
+        0.13333333,
+        0.16666667,
+        0.2,
+        0.06666667
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.72159861,
+      "fold": 4
+    },
+    {
+      "clip_id": "B14",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 390,
+      "end_s": 420,
+      "shares": [
+        0.23333333,
+        0.13333333,
+        0.5,
+        0.03333333,
+        0.1
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.61119144,
+      "fold": 4
+    },
+    {
+      "clip_id": "B15",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 420,
+      "end_s": 450,
+      "shares": [
+        0.46666667,
+        0.16666667,
+        0.2,
+        0.13333333,
+        0.03333333
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.74749606,
+      "fold": 4
+    },
+    {
+      "clip_id": "B16",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 450,
+      "end_s": 480,
+      "shares": [
+        0.66666667,
+        0.16666667,
+        0.13333333,
+        0.03333333,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.83805975,
+      "fold": 4
+    },
+    {
+      "clip_id": "B17",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 480,
+      "end_s": 510,
+      "shares": [
+        0.3,
+        0,
+        0.7,
+        0,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.68489027,
+      "fold": 5
+    },
+    {
+      "clip_id": "B18",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 510,
+      "end_s": 540,
+      "shares": [
+        0.63333333,
+        0.03333333,
+        0.33333333,
+        0,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.84814506,
+      "fold": 5
+    },
+    {
+      "clip_id": "B19",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 540,
+      "end_s": 570,
+      "shares": [
+        0.23333333,
+        0,
+        0.76666667,
+        0,
+        0
+      ],
+      "split": "test",
+      "predicted": "B",
+      "probability_B": 0.64101189,
+      "fold": 5
+    },
+    {
+      "clip_id": "B20",
+      "condition": "B",
+      "recording_id": "oft-two-clips-v1/clip-b",
+      "entity_id": "oft-two-clips-v1/clip-b/group/0-1-2-3",
+      "start_s": 570,
+      "end_s": 600,
+      "shares": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "split": "test",
+      "predicted": "A",
+      "probability_B": 0.47295948,
+      "fold": 5
+    }
+  ]
+}

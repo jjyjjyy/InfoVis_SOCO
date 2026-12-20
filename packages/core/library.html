@@ -1,0 +1,22 @@
+<section id="library" class="page" aria-label="Module library" hidden>
+    <div class="library-head">
+      <div><h1>Analysis modules</h1><p id="module-context"></p></div>
+      <div class="library-tools">
+        <button id="workspace-home" class="light">Back to analysis</button>
+        <button id="module-import" class="light">Install from ZIP</button>
+        <input type="file" id="module-file" accept=".zip,application/zip" hidden>
+        <div class="library-filters" role="group" aria-label="Module collection">
+          <button data-collection="browse">Available</button>
+          <button data-collection="installed">Installed (<span id="module-count"></span>)</button>
+        </div>
+      </div>
+    </div>
+    <div class="library-panes">
+      <div id="module-list" role="group" aria-label="Available modules"></div>
+      <div class="library-main">
+        <div id="module-detail"></div>
+        <div role="status" id="module-message"></div>
+        <div id="module-info"></div>
+      </div>
+    </div>
+  </section>

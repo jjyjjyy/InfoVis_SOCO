@@ -1,0 +1,53 @@
+#project-status:not([hidden]){display:block;font-size:10px;color:var(--muted);font-weight:400;line-height:1.25}
+#project-status.modified{color:var(--accent);font-weight:600}
+#project-start,#project-editor,.project-choices{display:grid;gap:15px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.project-choices{gap:9px}
+.project-intro{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+#project-start .project-choice{
+  position:relative;display:grid;grid-template-columns:28px 1fr 14px;gap:16px;align-items:center;
+  text-align:left;min-width:0;width:100%;padding:17px 18px;border:1px solid var(--rule);border-radius:9px;
+  cursor:pointer;background:white;color:var(--ink);font-weight:400;line-height:1.45}
+#project-start .project-choice :is(b,small),.current-file b{display:block}
+#project-start .project-choice b{font-size:16px;font-weight:650;margin-bottom:2px}
+#project-start .project-choice .icon{width:24px;height:24px;color:var(--accent)}
+#project-start .project-choice .icon:last-of-type{height:16px;width:16px;color:var(--muted)}
+#project-start .open-project{border-color:var(--accent-edge);background:var(--page);overflow:hidden}
+#project-start .project-choice:hover,#project-start .project-choice:focus-within{background:var(--accent-soft);border-color:var(--accent)}
+#dataset-folder{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.current-file,.project-actions,.project-fields{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.current-file{justify-content:space-between;font-size:13px;color:var(--muted)}
+.current-file b{font-size:15px;color:var(--ink)}
+.project-actions a{color:var(--accent);text-decoration:none}
+.project-actions a:hover{text-decoration:underline}
+#project-editor .project-storage{border-top:1px solid var(--rule);padding-top:12px;font-size:12px;color:var(--muted)}
+#project-editor .project-fields{align-items:end;gap:9px}
+#project-editor .project-fields>label:first-child{flex:1 1 160px}
+#project-name{max-width:none}
+#project-editor .st-file{height:34px}
+.st-file input{cursor:pointer}
+#project-editor .file-list{max-height:36vh;min-height:140px;overflow:auto;border:1px solid var(--rule);border-radius:8px}
+#project-editor .empty-project{min-height:155px;display:grid;align-content:center;text-align:center;gap:6px;padding:22px}
+#project-editor .file-list:has(.empty-project){border-style:dashed;background:var(--page)}
+#project-editor table{table-layout:fixed;min-width:340px}
+#project-editor :is(th,td){text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+#project-editor th:nth-child(2){width:22%}
+#project-editor th:nth-child(3){width:32%}
+#project-editor th:last-child{width:44px}
+#project-editor td button{padding:5px;color:var(--muted)}
+#project-editor td .icon{height:14px;width:14px}
+#project-editor .unmatched{color:#994412}
+#project-message,#folder-status{color:var(--accent)}
+.project-actions{gap:8px;font-size:13px}
+#project-back{padding:5px}
+.project-actions a{margin-right:auto}
+@media(max-width:600px){
+  body.choose-data #study-dialog .section-head{padding:16px 15px 0}
+  body.choose-data #study-dialog .st-inner{padding:14px}
+  #project-start .project-choice{gap:10px;padding:14px 10px;grid-template-columns:24px 1fr 14px}
+  #project-start .project-choice b{font-size:15px}
+  #project-editor .project-fields>label:first-child{flex-basis:100%}
+  .project-actions a{margin-right:0}
+  #project-editor table{min-width:0;font-size:12px}
+  #project-editor :is(th,td){padding:6px 4px}
+  #project-editor th:last-child{width:30px}
+}

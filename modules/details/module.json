@@ -1,0 +1,41 @@
+{
+  "id": "soco.details",
+  "name": "Cluster information",
+  "version": "1.0.0",
+  "sdk": "^1.0.0",
+  "description": "Inspect distributions and compare individual windows within each state.",
+  "type": "view",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments",
+      "features"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "pose",
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "png",
+      "svg"
+    ]
+  },
+  "key": "details",
+  "tab": "Cluster information",
+  "report": "Summary & statistics",
+  "chart": "details",
+  "title": "Cluster information"
+}

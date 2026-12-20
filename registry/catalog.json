@@ -1,0 +1,597 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "id": "soco.conditions",
+      "name": "Condition comparison",
+      "version": "1.4.0",
+      "minimum_version": "1.4.0",
+      "sdk": "^1.0.0",
+      "description": "Compare behavior across conditions, inspect pairwise tests and review saved estimates.",
+      "type": "dashboard",
+      "entry": "index.js",
+      "requires": {
+        "data": [
+          "observations",
+          "cluster_assignments"
+        ],
+        "layers": [
+          "individual",
+          "pair",
+          "group"
+        ]
+      },
+      "capabilities": {
+        "selection": true,
+        "timeSync": true,
+        "compare": true,
+        "export": [
+          "png",
+          "svg"
+        ]
+      },
+      "question": "How do behavior and movement differ across conditions?",
+      "result_type": "comparison",
+      "sha256": "aa96742ed1837980c0b74a8e10ddc09dfe0f49dc0d59f4fbe713a62a93eb7326",
+      "url": "registry/packages/conditions/1.4.0/index.js",
+      "bytes": 2380,
+      "history": [
+        {
+          "id": "soco.conditions",
+          "name": "Condition comparison",
+          "version": "1.3.0",
+          "minimum_version": "1.3.0",
+          "sdk": "^1.0.0",
+          "description": "Explore saved effects, uncertainty and the original intervals for each comparison.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "png",
+              "svg"
+            ]
+          },
+          "question": "How do behavior and movement differ across conditions?",
+          "result_type": "comparison",
+          "sha256": "8645f13ecc9726b8a56624d3f8eccc61344d9099d8e4c9a6407f2566e7f12d3f",
+          "url": "registry/packages/conditions/1.3.0/index.js",
+          "bytes": 2176
+        },
+        {
+          "id": "soco.conditions",
+          "name": "Condition comparison",
+          "version": "1.2.0",
+          "sdk": "^1.0.0",
+          "description": "Explore saved effects, uncertainty and the original intervals for each comparison.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "png",
+              "svg"
+            ]
+          },
+          "question": "How do behavior and movement differ across conditions?",
+          "result_type": "comparison",
+          "sha256": "c8b01efb068ccde82ab6d6613e24df1452017fe1d847e8b1c3bda8ccfa4c185e",
+          "url": "registry/packages/conditions/1.2.0/index.js",
+          "bytes": 2332
+        },
+        {
+          "id": "soco.conditions",
+          "name": "Condition comparison",
+          "version": "1.1.0",
+          "sdk": "^1.0.0",
+          "description": "Compare early and late periods or rank groups using state occupancy, movement and measured features.",
+          "clips": {
+            "name": "Clip comparison",
+            "description": "Compare the same feature or state share in two clips. Inspect the difference between B and A.",
+            "question": "How do the same features differ between clips A and B?"
+          },
+          "type": "panel",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments",
+              "features"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "png",
+              "svg"
+            ]
+          },
+          "question": "How do movement and state occupancy differ between periods or ranks?",
+          "sha256": "094e5472398a14538e20708c91c58b186ba98da3d0d7018cf366f49185181c29",
+          "url": "registry/packages/conditions/1.1.0/index.js",
+          "bytes": 1429
+        },
+        {
+          "id": "soco.conditions",
+          "name": "Condition comparison",
+          "version": "1.0.0",
+          "sdk": "^1.0.0",
+          "description": "Compare early and late periods or rank groups using state occupancy, movement and measured features.",
+          "clips": {
+            "name": "Clip comparison",
+            "description": "Compare the same feature or state share in two ten-minute OFT clips. Inspect the difference between B and A.",
+            "question": "How do the same features differ between clips A and B?"
+          },
+          "type": "panel",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments",
+              "features"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "png",
+              "svg"
+            ]
+          },
+          "question": "How do movement and state occupancy differ between periods or ranks?",
+          "sha256": "56e758b61cff70643ea80b4f93b5fe2a47fd76d5a4190c497b72806965469b47",
+          "url": "registry/packages/conditions/1.0.0/index.js",
+          "bytes": 1441
+        }
+      ]
+    },
+    {
+      "id": "soco.quick",
+      "name": "Quick analysis",
+      "version": "1.3.0",
+      "minimum_version": "1.3.0",
+      "sdk": "^1.0.0",
+      "description": "Optional browser calculations for custom groups, time intervals and quick prediction checks.",
+      "type": "dashboard",
+      "entry": "index.js",
+      "requires": {
+        "data": [
+          "observations",
+          "cluster_assignments"
+        ],
+        "layers": [
+          "individual",
+          "pair",
+          "group"
+        ]
+      },
+      "capabilities": {
+        "selection": true,
+        "timeSync": true,
+        "compare": true,
+        "export": [
+          "csv"
+        ]
+      },
+      "question": "Explore new labels without changing saved results.",
+      "sources": [
+        "labels.js",
+        "results.js",
+        "chart.js",
+        "index.js"
+      ],
+      "shared": [
+        "predict",
+        "exchange"
+      ],
+      "sha256": "75a869ca57958e2ee6989d97759fc9323b381e0b4d30d7341ec4f52dbe548a7b",
+      "url": "registry/packages/quick/1.3.0/index.js",
+      "bytes": 35131,
+      "history": [
+        {
+          "id": "soco.quick",
+          "name": "Quick analysis",
+          "version": "1.2.0",
+          "minimum_version": "1.2.0",
+          "sdk": "^1.0.0",
+          "description": "Optional browser calculations for custom groups, time intervals and quick prediction checks.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv"
+            ]
+          },
+          "question": "Explore new labels without changing saved results.",
+          "sources": [
+            "labels.js",
+            "results.js",
+            "chart.js",
+            "index.js"
+          ],
+          "shared": [
+            "predict",
+            "exchange"
+          ],
+          "sha256": "4a014c0a9fac52b9bb22cefe31d9366ac325d4bf9890868ee8808748fbf3b8e5",
+          "url": "registry/packages/quick/1.2.0/index.js",
+          "bytes": 36139
+        },
+        {
+          "id": "soco.quick",
+          "name": "Quick analysis",
+          "version": "1.1.0",
+          "sdk": "^1.0.0",
+          "description": "Optional browser calculations for custom groups, time intervals and quick prediction checks.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv"
+            ]
+          },
+          "question": "Explore new labels without changing saved results.",
+          "sources": [
+            "labels.js",
+            "results.js",
+            "chart.js",
+            "index.js"
+          ],
+          "shared": [
+            "predict",
+            "exchange"
+          ],
+          "sha256": "695b0de9941d450079af8079b1dddd5f8a3b8865175517508d25b3338d85e079",
+          "url": "registry/packages/quick/1.1.0/index.js",
+          "bytes": 36163
+        },
+        {
+          "id": "soco.quick",
+          "name": "Quick analysis",
+          "version": "1.0.0",
+          "sdk": "^1.0.0",
+          "description": "Optional browser calculations for custom groups, time intervals and quick prediction checks.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv"
+            ]
+          },
+          "question": "Explore new labels without changing saved results.",
+          "sha256": "e9ab43c1d98dcb105a8a98eb010be0624d14dc6eaa9e865636a2bd1dfed4ce10",
+          "url": "registry/packages/quick/1.0.0/index.js",
+          "bytes": 281
+        }
+      ]
+    },
+    {
+      "id": "soco.signals",
+      "name": "Signal analysis",
+      "version": "1.2.0",
+      "minimum_version": "1.2.0",
+      "sdk": "^1.0.0",
+      "description": "Signal analysis is not available yet.",
+      "type": "dashboard",
+      "placeholder": true,
+      "entry": "index.js",
+      "requires": {
+        "data": [],
+        "layers": [
+          "individual",
+          "pair",
+          "group"
+        ]
+      },
+      "capabilities": {
+        "selection": false,
+        "timeSync": false,
+        "compare": false,
+        "export": []
+      },
+      "question": "Signal analysis is not available yet.",
+      "sha256": "2f73725b0f5626e0fae2accb775cfa53d35a96881f5a510c9f9f4cf51b5cddab",
+      "url": "registry/packages/signals/1.2.0/index.js",
+      "bytes": 207,
+      "history": [
+        {
+          "id": "soco.signals",
+          "name": "Signal analysis",
+          "version": "1.1.0",
+          "sdk": "^1.0.0",
+          "description": "Compare signals across behavior clusters and align them to the onset of a chosen state or sequence.",
+          "type": "panel",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "optional": {
+            "data": [
+              "signals"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv"
+            ]
+          },
+          "question": "How does a recorded signal vary by cluster or around a behavior onset?",
+          "sha256": "1f9585220b830d25f3402171ff08974ab4e155d25a74376d16d50cbc61f58c30",
+          "url": "registry/packages/signals/1.1.0/index.js",
+          "bytes": 16460
+        },
+        {
+          "id": "soco.signals",
+          "name": "Signal analysis",
+          "version": "1.0.0",
+          "sdk": "^1.0.0",
+          "description": "Compare signals across behavior clusters and align them to the onset of a chosen state or sequence.",
+          "type": "panel",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "optional": {
+            "data": [
+              "signals"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv"
+            ]
+          },
+          "question": "How does a recorded signal vary by cluster or around a behavior onset?",
+          "sha256": "fcc732a1f49309fadb5747cb3bd565e64f04e437d9d1538c7e73225f4f28f8f6",
+          "url": "registry/packages/signals/1.0.0/index.js",
+          "bytes": 16474
+        }
+      ]
+    },
+    {
+      "id": "soco.video",
+      "name": "Behavior prediction",
+      "version": "1.3.0",
+      "minimum_version": "1.3.0",
+      "sdk": "^1.0.0",
+      "description": "Inspect saved predictions, held-out accuracy, confusion matrices and linked behavior clips.",
+      "type": "dashboard",
+      "entry": "index.js",
+      "requires": {
+        "data": [
+          "observations",
+          "cluster_assignments"
+        ],
+        "layers": [
+          "individual",
+          "pair",
+          "group"
+        ]
+      },
+      "capabilities": {
+        "selection": true,
+        "timeSync": true,
+        "compare": true,
+        "export": [
+          "csv",
+          "svg",
+          "png"
+        ]
+      },
+      "question": "Which clips did the model classify correctly?",
+      "result_type": "classification",
+      "sha256": "c8e6c09a5cc69ca2b324d9aa0fdf2860bd3b8ec247e9d1134e057b55abf41572",
+      "url": "registry/packages/video/1.3.0/index.js",
+      "bytes": 1799,
+      "history": [
+        {
+          "id": "soco.video",
+          "name": "Behavior prediction",
+          "version": "1.2.0",
+          "sdk": "^1.0.0",
+          "description": "Inspect saved predictions, held-out accuracy, confusion matrices and linked behavior clips.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv",
+              "svg",
+              "png"
+            ]
+          },
+          "question": "Which clips did the model classify correctly?",
+          "result_type": "classification",
+          "sha256": "d87417e9a264e5e56c7c42e12e0d89142878d693bb2fa89a0666b474c20c79e3",
+          "url": "registry/packages/video/1.2.0/index.js",
+          "bytes": 2246
+        },
+        {
+          "id": "soco.video",
+          "name": "Video comparison",
+          "version": "1.1.0",
+          "sdk": "^1.0.0",
+          "description": "Compare behavior composition over time and predict which video each clip came from using its sequence of cluster labels.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv",
+              "svg",
+              "png"
+            ]
+          },
+          "question": "Can the behavior in a short clip distinguish video A from video B?",
+          "sha256": "e07aad58a794d00dc650f27a3f303ca8b2d17445a19dfdb94d2bd0ca02552efe",
+          "url": "registry/packages/video/1.1.0/index.js",
+          "bytes": 21141
+        },
+        {
+          "id": "soco.video",
+          "name": "Video comparison",
+          "version": "1.0.1",
+          "sdk": "^1.0.0",
+          "description": "Compare behavior composition over time and predict which video each clip came from using its sequence of cluster labels.",
+          "type": "dashboard",
+          "entry": "index.js",
+          "requires": {
+            "data": [
+              "observations",
+              "cluster_assignments"
+            ],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": true,
+            "timeSync": true,
+            "compare": true,
+            "export": [
+              "csv",
+              "svg",
+              "png"
+            ]
+          },
+          "question": "Can the behavior in a short clip distinguish video A from video B?",
+          "sha256": "2841cfaa5207cc3e16c9ee9024032c9e46b74e093225410061d7adbd502a69ee",
+          "url": "registry/packages/video/1.0.1/index.js",
+          "bytes": 21177
+        }
+      ]
+    }
+  ]
+}

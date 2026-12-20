@@ -1,0 +1,26 @@
+{
+  "id": "soco.signals",
+  "name": "Signal analysis",
+  "version": "1.2.0",
+  "minimum_version": "1.2.0",
+  "sdk": "^1.0.0",
+  "description": "Signal analysis is not available yet.",
+  "type": "dashboard",
+  "placeholder": true,
+  "entry": "index.js",
+  "requires": {
+    "data": [],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "capabilities": {
+    "selection": false,
+    "timeSync": false,
+    "compare": false,
+    "export": []
+  },
+  "question": "Signal analysis is not available yet."
+}

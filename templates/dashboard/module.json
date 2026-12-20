@@ -1,0 +1,24 @@
+{
+  "id": "soco.event-response",
+  "name": "Event response",
+  "version": "1.0.0",
+  "sdk": "^1.0.0",
+  "description": "Compare movement before and after a cue. Replay each measured interval.",
+  "question": "Does the fraction of time moving change after the cue?",
+  "type": "dashboard",
+  "entry": "index.js",
+  "requires": {
+    "data": ["observations", "cluster_assignments"],
+    "layers": ["individual", "pair", "group"]
+  },
+  "capabilities": {"selection": true, "timeSync": true, "compare": false, "export": ["csv", "json"]},
+  "result_type": "event_response",
+  "result_schema": {
+    "version": 1,
+    "fields": {
+      "event": {"type": "string", "label": "Cue"},
+      "before": {"type": "number", "label": "Before", "min": 0, "max": 1},
+      "after": {"type": "number", "label": "After", "min": 0, "max": 1}
+    }
+  }
+}

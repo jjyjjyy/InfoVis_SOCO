@@ -1,0 +1,40 @@
+{
+  "id": "soco.relationships",
+  "name": "Cluster relationships",
+  "version": "1.0.0",
+  "sdk": "^1.0.0",
+  "description": "Explore transitions, distance, similarity and cross-model assignments.",
+  "type": "view",
+  "entry": "index.js",
+  "requires": {
+    "data": [
+      "observations",
+      "cluster_assignments"
+    ],
+    "layers": [
+      "individual",
+      "pair",
+      "group"
+    ]
+  },
+  "optional": {
+    "data": [
+      "pose",
+      "video"
+    ]
+  },
+  "capabilities": {
+    "selection": true,
+    "timeSync": true,
+    "compare": true,
+    "export": [
+      "png",
+      "svg"
+    ]
+  },
+  "key": "relationships",
+  "tab": "Cluster relationships",
+  "report": "Relationship details",
+  "chart": "matrix",
+  "title": "Cluster relationships"
+}

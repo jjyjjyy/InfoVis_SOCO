@@ -1,0 +1,88 @@
+.mode-picker {
+  display:flex;
+  gap:2px;
+  padding:3px;
+  background:white;
+  border:1px solid var(--rule);
+  border-radius:9px;
+}
+.mode-picker button,.layer-mode .methods [data-focus] {
+  min-height:30px;
+  padding:0 10px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.mode-picker button:hover,.layer-mode .methods [data-focus]:hover { color:var(--accent); background:var(--accent-soft); }
+.mode-picker button[aria-pressed=true] { color:white; background:var(--deep); }
+.mode-picker button:disabled { opacity:.45; cursor:default; }
+#cluster-projection { padding:2px; }
+#cluster-projection button { min-height:24px; padding:0 8px; font-size:12px; }
+.layer-mode .layers { gap:3px; }
+.layer-mode .layers button[aria-pressed=true]:disabled { opacity:1; cursor:default; }
+.layer-mode .methods,.layer-mode .chart-row,#layer-shares { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); }
+.layer-mode .comparison > :is(.methods,.chart-row,#layer-shares,#sample-stats) { min-width:calc(var(--columns)*209px); }
+.layer-mode .comparison .methods .method {
+  display:flex;
+  flex-wrap:wrap;
+  padding:4px 8px;
+  gap:4px;
+  border-top:3px solid transparent;
+  align-content:center;
+}
+.layer-mode .comparison .methods .layer-focus { border-top-color:var(--accent); background:var(--accent-soft); }
+.layer-mode .methods [data-focus] { padding:0 4px; color:var(--ink); }
+.layer-mode .methods [aria-pressed=true] { color:var(--deep); }
+.layer-mode .method .state-tag { margin-left:auto; width:auto; white-space:nowrap; }
+.layer-mode .method:not(:first-child),#layer-shares div+div { border-left:1px solid var(--rule); }
+.layer-mode .methods select {
+  appearance:auto;
+  width:auto;
+  min-width:60px;
+  padding:1px 3px;
+  border:1px solid var(--rule);
+  font-size:12px;
+  font-weight:500;
+  max-width:100%;
+  height:27px;
+  background:white;
+}
+.everyone,#layer-hint { font-size:12px; color:var(--muted); }
+#layer-shares { flex:none; padding-block:4px; }
+#layer-shares div { display:flex; flex-wrap:wrap; justify-content:center; align-content:start; gap:0 5px; padding:1px 6px; }
+#layer-shares button { display:inline-flex; align-items:center; gap:3px; font-size:11px; padding:2px; }
+#layer-shares button:focus-visible,#layer-shares button:hover { background:var(--accent-soft); }
+#layer-shares button[aria-pressed=true] { background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+#layer-shares b { color:var(--muted); font-weight:500; }
+#layer-hint { flex:1 1 150px; }
+.layer-mode .tile .chart-row { min-height:200px; }
+.layer-mode .comparison:has(#layer-shares:not([hidden])) #finding { display:none; }
+.layer-mode #visible-count { display:none; }
+.layer-mode .tile .chart-tools { padding-block:4px; }
+.layer-mode .clip-lanes { --gutter:122px; }
+.layer-mode .clip-track span { font-size:11px; }
+@container (max-width:800px) {
+  .layer-mode .methods [data-focus] { font-size:12px; padding:0 2px; }
+  .layer-mode .methods select { font-size:11px; }
+  .layer-mode .tile .method { padding-inline:4px; }
+}
+.layer-mode #track-names,.layer-mode #ribbons { grid-template-rows:repeat(var(--columns),21px); gap:4px; }
+.layer-mode .track-area { --lane-height:calc(25px*var(--columns) - 4px); }
+.layer-mode #track-names .row-name { display:flex; justify-content:space-between; gap:6px; font-size:12px; }
+.layer-mode .row-name b { display:inline-flex; align-items:center; gap:5px; }
+.layer-mode #report:before,.layer-mode #query:before,.layer-mode #measurements:before {
+  content:attr(data-layer) " focus";
+  display:block;
+  align-self:center;
+  font-size:12px;
+  font-weight:650;
+  color:var(--accent);
+}
+.layer-mode #query:before { align-self:flex-end; padding-block:7px; }
+.layer-mode #report:before { margin-bottom:6px; }
+.layer-mode #measurements:before { grid-column:1/-1; }
+@media(max-width:620px) {
+  .mode-picker button { padding-inline:7px; font-size:12px; }
+  .layer-mode .timeline-body { grid-template-columns:93px minmax(0,1fr); }
+  .layer-mode #track-names .row-name { font-size:10px; gap:2px; }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "type": "event_response",
+  "analysis_id": "cue-demo",
+  "title": "Movement around two cues",
+  "run_id": "tracking",
+  "layer": "individual",
+  "note": "Synthetic example. Each cue occurs at the midpoint of a 4 s clip.",
+  "clips": [
+    {"clip_id": "one", "recording_id": "r1", "entity_id": "subject", "start_s": 0, "end_s": 4},
+    {"clip_id": "two", "recording_id": "r1", "entity_id": "subject", "start_s": 4, "end_s": 8}
+  ],
+  "rows": [
+    {"clip_id": "one", "event": "Light", "before": 0, "after": 1},
+    {"clip_id": "two", "event": "Sound", "before": 1, "after": 0.5}
+  ]
+}
