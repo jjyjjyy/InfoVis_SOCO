@@ -118,7 +118,7 @@ const Layout=(()=>{
     }else{
       const fresh=preset('analysis'),seen=new Set()
       fresh.compact=l.compact
-      if(l.overview===true)fresh.overview=true
+      delete l.overview
       const selected=l.dashboard||(l.conditionsOpen?'soco.conditions':null)
       for(const [id,c] of Object.entries(l.extras)){
         if(seen.has(c.kind))continue
@@ -252,7 +252,6 @@ const Layout=(()=>{
   function valid(l){
     if(!l||!Array.isArray(l.hidden)||!l.extras||!l.floating||typeof l.compact!=='boolean')return false
     if(l.dashboard!=null&&(typeof l.dashboard!=='string'||!/^soco\.[a-z][a-z0-9-]{0,48}$/.test(l.dashboard)))return false
-    if(l.overview!=null&&typeof l.overview!=='boolean')return false
     if(l.conditionsOpen!=null&&typeof l.conditionsOpen!=='boolean')return false
     const keys=Object.keys(l.extras)
     if(keys.length>12||!keys.every(id=>/^p\d{1,4}$/.test(id)))return false

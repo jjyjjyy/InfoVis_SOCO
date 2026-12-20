@@ -250,13 +250,13 @@ window.Dock=(()=>{
       force=true
     }
     if(force){
-      const empty=view==='analysis'&&!AnalysisTools.active(l)
+      const active=AnalysisTools.render(l)
+      const empty=view==='analysis'&&!active
       board.hidden=empty
-      clock.hidden=empty||view==='analysis'&&AnalysisTools.placeholder(AnalysisTools.active(l))
+      clock.hidden=empty||view==='analysis'&&AnalysisTools.placeholder(active)
       if(clock.hidden&&player.playing)player.pause()
       toolbar.hidden=view==='analysis'
       panelButtons()
-      AnalysisTools.render(l,empty)
     }
     undoButton.disabled=!histories.get(view)?.length
     const ids=[...Layout.core,...Object.keys(l.extras)]
@@ -574,12 +574,6 @@ window.Dock=(()=>{
   window.addEventListener('resize',place)
   function openModule(kind,settings){
     if(state.view!==view)return
-    if(view==='analysis'&&kind===null){
-      delete l.dashboard
-      l.overview=true
-      changed()
-      return
-    }
     if(!SocoModules.known(kind))return
     if(view==='analysis'){
       if(AnalysisTools.open(l,kind,settings))changed()

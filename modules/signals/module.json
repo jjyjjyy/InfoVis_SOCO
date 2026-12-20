@@ -1,10 +1,10 @@
 {
   "id": "soco.signals",
   "name": "Signal analysis",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minimum_version": "1.2.0",
   "sdk": "^1.0.0",
-  "description": "Signal analysis is not available yet.",
+  "description": "Signals by behavior state and onset.",
   "type": "dashboard",
   "placeholder": true,
   "entry": "index.js",
@@ -22,5 +22,5 @@
     "compare": false,
     "export": []
   },
-  "question": "Signal analysis is not available yet."
+  "question": "Signals by behavior state and onset."
 }

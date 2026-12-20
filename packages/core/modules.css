@@ -10,7 +10,6 @@ body header nav[aria-label]{display:flex;gap:22px;overflow-x:auto;white-space:no
 .analysis-home .workbench{grid-template-columns:minmax(0,1fr)}
 .analysis-home .workbench main.page{max-width:1100px}
 .analysis-home :is(.toolbar .filters,.scope-bar,#study-fields,#toolbox){display:none}
-#analysis-start{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin:6px 0 20px}
 @media(max-width:1270px){
   body header nav[aria-label]{order:5;flex-basis:100%;height:38px;margin-top:-10px;border-top:1px solid var(--grid)}
 }
@@ -123,10 +122,10 @@ body header nav[aria-label]{display:flex;gap:22px;overflow-x:auto;white-space:no
 .mod-bar .mod-caption{margin-left:auto}
 .ico-signals{background:color-mix(in srgb,var(--accent) 10%,white)}
 .workspace.dashboard.placeholder{grid-template-columns:minmax(0,1fr)}
-.dashboard-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;min-width:0}
+.dashboard-tabs{display:flex;align-items:center;flex:1 1 280px;gap:0 18px;min-width:0;overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
 #analysis-tools .analysis-hint:first-child{margin:0 10px 0 0}
 #analysis-tools #modules{margin-left:auto}
-#analysis-tools .dashboard-tabs [role=tab]{padding:9px 2px;color:var(--muted);border-radius:0;border-bottom:2px solid transparent;font-size:14px}
+#analysis-tools .dashboard-tabs [role=tab]{flex-shrink:0;padding:9px 2px;color:var(--muted);border-radius:0;border-bottom:2px solid transparent;font-size:14px}
 #analysis-tools .dashboard-tabs [aria-selected=true]{color:var(--deep);border-color:var(--accent);font-weight:650}
 #analysis-tools .dashboard-tabs button:hover{color:var(--accent)}
 .workspace.dashboard{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(280px,29%);gap:12px}
@@ -141,5 +140,4 @@ body header nav[aria-label]{display:flex;gap:22px;overflow-x:auto;white-space:no
 @media(max-width:975px){
   .workspace.dashboard{grid-template-columns:minmax(0,1fr)}
   .workspace.dashboard>.tile[data-tile=review]{grid-row:auto;grid-column:1;position:relative;top:0;height:380px;order:2}
-  #analysis-tools .analysis-hint:first-child:has(+.dashboard-tabs:not([hidden])){display:none}
 }

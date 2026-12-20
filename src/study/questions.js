@@ -1,16 +1,6 @@
 const QuestionView=(()=>{
   const {h,picker,fmt,option,csv}=StudyUI
   const A=QuestionAnnotations,X=ExperimentView,E=ExperimentEditor,C=QuestionCharts
-  function overview(host,open,installed){
-    const list=X.entries()
-    host.innerHTML=`<div class="overview-head"><div><h2>Research questions</h2></div>
-      <button class="action" data-new-question>New question</button></div>
-      <div class="q-list">${list.map((q,i)=>
-        `<button data-${q.question_id?'exp':'question'}="${i}"><span><strong>${h(q.title)}</strong><small>${h(q.layer)} / ${h(q.behavior)}</small></span><b>${installed?'Open':'View module'}</b></button>`
-      ).join('')||'<p>No annotated behaviors</p>'}</div>`
-    host.querySelector('[data-new-question]').onclick=()=>E.edit(null,q=>{overview(host,open,installed);open(q)})
-    for(const [i,b] of host.querySelectorAll('.q-list button').entries())b.onclick=()=>open(list[i])
-  }
   function download(q,d,out){
     const header=['question','behavior','layer','recording_id','run_id','model','states','confidence','condition_id','condition',
       'observed_s','behavior_s','fraction','bouts','bouts_per_min','mean_s','median_s','max_s','overall_mean','behavior_mean',
@@ -151,5 +141,5 @@ const QuestionView=(()=>{
     draw(true,s.interval?undefined:s.side)
     return review.sync
   }
-  return {overview,render}
+  return {render}
 })()

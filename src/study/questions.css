@@ -1,11 +1,6 @@
-.q-home {border-bottom:1px solid var(--rule)}
-.q-list {padding:0 20px 18px}
-.q-list button {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 8px;border-top:1px solid var(--grid);text-align:left;border-radius:0;font-size:13px;overflow-wrap:anywhere}
-.q-list button:hover,.q-run-button:hover {background:var(--page)}
-.q-list strong,.q-list small,.q-run strong,.q-run small {display:block}
-.q-list strong {font-size:14px}
-.q-list small,.q-list p,.q-run small,.q-body small,.q-meta,.q-feedback,.q-form p,.q-submit span {color:var(--muted);font-size:12px}
-.q-list b {color:var(--accent);font-weight:600}
+.q-run-button:hover {background:var(--page)}
+.q-run strong,.q-run small {display:block}
+.q-run small,.q-body small,.q-meta,.q-feedback,.q-form p,.q-submit span {color:var(--muted);font-size:12px}
 .q-head,.q-bar,.q-meta,.q-submit,.q-return {display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
 .q-head>div,.q-bar>:first-child,.q-meta>span,.q-submit span {margin-right:auto}
 .q-head h2 {font-size:15px;margin:0}

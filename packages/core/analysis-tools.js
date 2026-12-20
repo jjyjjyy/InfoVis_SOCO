@@ -1,5 +1,5 @@
 const AnalysisTools=(()=>{
-  const tools=el('analysis-tools'),start=el('analysis-start'),shop=el('modules')
+  const tools=el('analysis-tools'),shop=el('modules')
   const tabs=document.createElement('div')
   tabs.className='dashboard-tabs'
   tabs.setAttribute('role','tablist')
@@ -10,13 +10,11 @@ const AnalysisTools=(()=>{
   const key=(layout,kind)=>Object.keys(layout.extras).find(id=>layout.extras[id].kind===kind)
   const placeholder=id=>!!SocoCatalog.find(m=>m.id===id)?.placeholder
   function active(layout){
-    if(layout.overview)return null
-    const id=layout.dashboard||Object.entries(layout.extras).find(([slot])=>!layout.hidden.includes(slot))?.[1].kind
-    return SocoModules.installed().some(m=>m.id===id)?id:null
+    const id=layout.dashboard
+    return SocoModules.loadedModule(id)&&key(layout,id)?id:null
   }
   function open(layout,id,settings){
-    if(!SocoModules.installed().some(m=>m.id===id))return false
-    delete layout.overview
+    if(!SocoModules.loadedModule(id))return false
     layout.dashboard=id
     let slot=key(layout,id)
     if(!slot){
@@ -29,32 +27,35 @@ const AnalysisTools=(()=>{
     Layout.reveal(layout,slot)
     return true
   }
-  function render(layout,empty){
-    const selected=state.view==='analysis'?active(layout):null
-    document.body.classList.toggle('analysis-home',state.view==='analysis'&&(empty||placeholder(selected)))
-    start.hidden=!empty
-    if(state.view!=='analysis')return
-    const installed=new Set(SocoModules.installed().map(m=>m.id))
-    tools.querySelector('.analysis-hint').textContent=''
+  function render(layout){
+    const analysis=state.view==='analysis'
+    const available=analysis?catalog().filter(m=>SocoModules.loadedModule(m.id)):[]
+    let selected=analysis?active(layout):null
+    if(!selected&&available.length&&el('library').hidden){
+      const next=available.find(m=>!m.placeholder)||available[0]
+      open(layout,next.id)
+      selected=next.id
+    }
+    document.body.classList.toggle('analysis-home',analysis&&(!selected||placeholder(selected)))
+    if(!analysis)return null
+    tools.querySelector('.analysis-hint').textContent=available.length?'':'No active dashboards.'
+    tabs.hidden=!available.length
     tabs.replaceChildren()
-    function tab(id,title){
+    for(const {id} of available){
       const button=document.createElement('button')
       button.setAttribute('role','tab')
       button.setAttribute('aria-selected',String(id===selected))
-      button.setAttribute('aria-controls',id?'analysis-dashboard':'analysis-start')
+      button.setAttribute('aria-controls','analysis-dashboard')
       button.tabIndex=id===selected?0:-1
-      button.textContent=title
-      button.dataset.openAnalysis=id||'overview'
+      button.textContent=SocoModules.title(id)
+      button.dataset.openAnalysis=id
       button.onclick=()=>{
         if(id!==selected)Dock.openModule(id)
         tabs.querySelector('[aria-selected=true]')?.focus({preventScroll:true})
       }
       tabs.append(button)
     }
-    tab(null,'Overview')
-    for(const m of catalog())if(installed.has(m.id))tab(m.id,SocoModules.title(m.id))
-    start.replaceChildren()
-    if(empty)AnalysisOverview.render(start,catalog(),installed)
+    return selected
   }
   tabs.onkeydown=e=>{
     const items=[...tabs.children],i=items.indexOf(e.target)

@@ -61,13 +61,17 @@ const SocoLibrary=(()=>{
     ModulePreview.preview(el('module-preview'),m,request?.id===m.id?request.settings:null)
     if(manager.errors.has(m.id)&&!el('module-message').textContent)message(manager.errors.get(m.id),true)
   }
-  function switchScreen(open){
+  function switchScreen(open,dashboard){
     if(open)player.pause()
     document.body.classList.toggle('library-open',open)
     lib.hidden=!open
     work.hidden=open
     shop.setAttribute('aria-expanded',String(open))
-    if(!open){Dock.refresh(true);drawCharts()}
+    if(!open){
+      if(dashboard)Dock.openModule(dashboard,request?.id===dashboard?request.settings:undefined)
+      else Dock.refresh(true)
+      drawCharts()
+    }
   }
   function drawCharts(){window.dispatchEvent(new Event('resize'))}
   let request
@@ -86,8 +90,7 @@ const SocoLibrary=(()=>{
   }
   function launch(m){
     if(state.view!=='analysis')return
-    switchScreen(false)
-    Dock.openModule(m.id,request?.id===m.id?request.settings:undefined)
+    switchScreen(false,m.id)
     request=null
   }
   lib.addEventListener('click',async event=>{

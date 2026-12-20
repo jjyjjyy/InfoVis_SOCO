@@ -2,7 +2,7 @@ const ModulePreview=(()=>{
   function readiness(m){
     const reason=SocoModules.check(m)
     if(reason)return reason
-    if(m.placeholder)return 'Coming soon'
+    if(m.placeholder)return 'To be developed'
     if(m.result_type==='comparison')return 'Ready to use'
     if(m.result_type&&!SavedViews.list(m.result_type).length)return 'Requires analysis results'
     return 'Ready to use'

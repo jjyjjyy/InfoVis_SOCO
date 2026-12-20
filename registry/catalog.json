@@ -350,10 +350,10 @@
     {
       "id": "soco.signals",
       "name": "Signal analysis",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "minimum_version": "1.2.0",
       "sdk": "^1.0.0",
-      "description": "Signal analysis is not available yet.",
+      "description": "Signals by behavior state and onset.",
       "type": "dashboard",
       "placeholder": true,
       "entry": "index.js",
@@ -371,11 +371,40 @@
         "compare": false,
         "export": []
       },
-      "question": "Signal analysis is not available yet.",
-      "sha256": "2f73725b0f5626e0fae2accb775cfa53d35a96881f5a510c9f9f4cf51b5cddab",
-      "url": "registry/packages/signals/1.2.0/index.js",
-      "bytes": 207,
+      "question": "Signals by behavior state and onset.",
+      "sha256": "5e9c6746324d23574af088bfc713dd4b2ec6568293bf8b7adb91aecdd913f0b5",
+      "url": "registry/packages/signals/1.2.1/index.js",
+      "bytes": 185,
       "history": [
+        {
+          "id": "soco.signals",
+          "name": "Signal analysis",
+          "version": "1.2.0",
+          "minimum_version": "1.2.0",
+          "sdk": "^1.0.0",
+          "description": "Signal analysis is not available yet.",
+          "type": "dashboard",
+          "placeholder": true,
+          "entry": "index.js",
+          "requires": {
+            "data": [],
+            "layers": [
+              "individual",
+              "pair",
+              "group"
+            ]
+          },
+          "capabilities": {
+            "selection": false,
+            "timeSync": false,
+            "compare": false,
+            "export": []
+          },
+          "question": "Signal analysis is not available yet.",
+          "sha256": "2f73725b0f5626e0fae2accb775cfa53d35a96881f5a510c9f9f4cf51b5cddab",
+          "url": "registry/packages/signals/1.2.0/index.js",
+          "bytes": 207
+        },
         {
           "id": "soco.signals",
           "name": "Signal analysis",
