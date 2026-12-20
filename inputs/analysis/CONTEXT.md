@@ -72,7 +72,7 @@ A [prediction](PREDICTION.md#schema-2) may reference either definition or neithe
 
 ## Comment target
 
-Fields added to the generated `anchor` in a [project memo](../INPUTS.md#memosmemosjson). Keep the exported panel, label, serialized target and view settings.
+Fields added to the generated `anchor` in a [project memo](../INPUTS.md#workspace). Keep the exported panel, label, serialized target and view settings.
 The example points to the saved Brier score. For a single prediction use `case_id, split, fold, repeat` instead of `metric_id` as applicable.
 
 ```json

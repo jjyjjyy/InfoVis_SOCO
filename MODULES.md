@@ -63,4 +63,21 @@ node tools/example-results.cjs
 
 This writes individual JSON files and bundles the reports and `questions.js` annotations into `data/clips/analyses.js`. Run it after editing the example questions. The launcher can still open a project or the cluster views if that bundle is missing. The [example notes](OFT.md) describe the sample and validation split. The site can read external results without the training data.
 
-**Check profile** verifies membership, counts and means against the selected observations in the static site. The optional developer check uses DuckDB and can load its Parquet extension from `extensions.duckdb.org`. To run that check, use `npm ci`, `npm run build` and `python -B tools/serve.py` at the repository root, then open `http://127.0.0.1:8786/`. To regenerate Parquet tables, install `requirements-db.txt` and run `python -B tools/db.py clips`. See [dependencies](DEPENDENCIES.md).
+**Check profile** verifies membership, counts and means against the selected observations in the static site. The optional developer check uses DuckDB and can load its Parquet extension from `extensions.duckdb.org`. To run that check, use `npm ci`, `npm run build` and `python -B tools/serve.py` at the repository root, then open `http://127.0.0.1:8786/`. To regenerate Parquet tables, install `requirements-db.txt` and run `python -B tools/db.py clips`. See [dependencies](#dependencies).
+
+## Dependencies
+
+The static site uses browser APIs and the files in this repository. It needs no package install. The optional SQL build and offline preparation tools use the following dependencies.
+
+| Tool | Version | Use | License |
+| --- | --- | --- | --- |
+| @duckdb/duckdb-wasm | 1.29.0 | Browser SQL, worker and WebAssembly | MIT |
+| apache-arrow | 17.0.0 | Columnar results | Apache-2.0 |
+| flatbuffers | 24.12.23 | Arrow metadata | Apache-2.0 |
+| tslib | 2.9.1 | TypeScript helpers | 0BSD |
+| esbuild | 0.25.10 | Bundle the SQL entry point | MIT |
+| Python duckdb | 1.3.2 | Write and check Parquet tables | MIT |
+
+[package.json](package.json) and [package-lock.json](package-lock.json) define the Node.js build. [tools/build.cjs](tools/build.cjs) copies the worker and WASM and writes `data/engine/NOTICES.txt`. Keep that file with any built engine. It includes the [DuckDB-Wasm license](packages/data/duckdb-wasm.LICENSE) and notices for Arrow, FlatBuffers, tslib, @swc/helpers and json-bignum.
+
+Offline preparation uses NumPy, pandas, SciPy, scikit-learn, Numba, PyTorch, OpenCV and FFmpeg. The preview server uses the Python standard library.

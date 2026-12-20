@@ -62,7 +62,7 @@ def main(src):
     for i, r in enumerate(records):
         r["split"] = "train" if order[i] < 5 else "validation" if order[i] < 7 else "test"
     split = [np.repeat(order, FRAMES // FPS * n) for n in [4, 6, 1]]
-    report = dict(reference="26_coop_YR@aa228b3", recordings=records, losses=[], layers={})
+    report = dict(recordings=records, losses=[], layers={})
     encoded = embed(rows, split, paths, report["losses"])
     index = dict(recordings=records, seconds=FRAMES//FPS, fps=FPS, layers={})
     for layer, data, split_ids, reps in zip(names, rows, split, encoded):

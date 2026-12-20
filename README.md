@@ -79,6 +79,6 @@ Browser drafts are local. Reopen the saved folder to use its version, or choose 
 
 ## GitHub Pages
 
-Publish the root of `release/web` with `.nojekyll`. Run `node tools/release.cjs` in the Git checkout to check the committed files, page assets and documentation links.
+Publish the root of `release/web` with `.nojekyll`. Run `node tools/release.cjs` in the Git checkout to verify page assets, documentation links, dashboard packages and example results.
 
-[Modules and builds](MODULES.md) | [Dependencies](DEPENDENCIES.md)
+[Modules and builds](MODULES.md) | [Dependencies](MODULES.md#dependencies)

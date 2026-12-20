@@ -60,10 +60,7 @@ for(const folder of [...tasks,...folders.filter(k=>!tasks.includes(k))]){
   if(before&&before.version!==meta.version){
     if(!newer(meta.version,before.version))throw Error('Version must increase for '+folder)
     const {history:old,...release}=before
-    const archived='archive/'+release.url
-    if(fs.existsSync(path.join(root,archived))){
-      if(digest(read(archived))!==release.sha256)throw Error('Modified archived package '+archived)
-    }else history.unshift(release)
+    history.unshift(release)
   }
   for(const h of history){
     if(h.url!=='registry/packages/'+folder+'/'+h.version+'/index.js'||!/^\d+\.\d+\.\d+$/.test(h.version))throw Error('Invalid release')

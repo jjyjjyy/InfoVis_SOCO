@@ -13,7 +13,14 @@ test_*.py
 Thumbs.db
 __pycache__/
 .env
+.env.*
 .venv/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.codex/
+*.log
 /outputs/
 /archive/
 /media/
@@ -35,10 +42,14 @@ __pycache__/
 *.webp
 *.avif
 *.ico
+*.svgz
+*.apng
+*.heic
 *.mp4
 *.webm
 *.avi
 *.mov
+*.m4v
 *.mkv
 *.mpg
 *.mpeg
@@ -57,4 +68,5 @@ __pycache__/
 *.pkl
 *.csv
 *.pdf
+*.ppt
 *.pptx
