@@ -42,7 +42,7 @@ function memoPins(show,open){
     document.querySelectorAll('.workspace .memo-pin').forEach(b=>b.remove())
     const here=threads.filter(MemoAnchors.matches)
     const marks=new Set(here.filter(t=>t.anchor.kind==='analysis_result').map(t=>t.anchor.target))
-    for(const node of document.querySelectorAll('[data-result-anchor]'))node.classList.toggle('has-result-memo',marks.has(node.dataset.resultAnchor))
+    for(const node of document.querySelectorAll('[data-result-anchor]'))node.classList.toggle('has-result-memo',marks.has(node.dataset.resultAnchor)||marks.has(node.dataset.previousAnchor))
     if(!here.length)return
     for(const [i,chart] of charts.entries()){
       if(chart.hidden||!chart.clientWidth)continue

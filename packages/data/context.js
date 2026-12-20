@@ -47,7 +47,7 @@ const AnalysisContext=(()=>{
       const set=resolve(ctx.condition_sets,q.condition_ref)
       fail(text(q.title)&&set&&resolve(ctx.annotations,q.annotation_ref),'Check title and definition revisions for '+q.question_id+'.')
       fail(['time_share','bout_rate','mean_duration'].includes(q.measure),'Invalid measure in '+q.question_id+'.')
-      fail(['pooled_time','paired_group_mean'].includes(q.aggregation),'Invalid aggregation in '+q.question_id+'.')
+      fail(['unit_mean','pooled_time','paired_group_mean'].includes(q.aggregation),'Invalid aggregation in '+q.question_id+'.')
       if(q.contrast!=null)fail(Array.isArray(q.contrast)&&q.contrast.length===2&&q.contrast[0]!==q.contrast[1]&&q.contrast.every(id=>set.conditions.some(c=>c.id===id)),'Check the contrast in '+q.question_id+'.')
     }
     return ctx

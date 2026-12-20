@@ -60,11 +60,11 @@ The example assumes two 600 s recordings. Each condition contains intervals from
 | criterion | Optional text defining which states count as the behavior. The picker shows mapped states if omitted |
 | annotations | One layer per behavior. One state list per clustering run. No mapping means undefined for that run |
 | contrast | Ordered condition IDs. Change is second minus first. With two conditions, the default follows their file order. With three or more, omission displays all conditions |
-| aggregation | `pooled_time` divides total behavior time by total valid time. `paired_group_mean` averages each condition over units with values for all displayed conditions |
+| aggregation | `unit_mean` equal weights, `paired_group_mean` complete units across all conditions, `pooled_time` descriptive only |
 
-The test unit is `group_id`, or `recording_id` if all group IDs are absent. Provide IDs for all members or none. [Pairwise tests](../../README.md#pairwise-tests) use complete units for each pair.
+The test unit is `group_id`, or `recording_id` if all group IDs are absent. Provide IDs for all members or none. [Pairwise tests](../../README.md#pairwise-tests) use the same units as the chart. Selecting a contrast does not change the sample or the Holm family.
 
-CSV exports include pooled observations by condition. `display_value` follows the current weighting. For a contrast, `from_value`, `to_value` and `change` follow the selected weighting. Time shares use fractions in CSV and percentages on screen.
+CSV exports include pooled statistics, `n_units`, `display_value` and `weighting`. Contrast fields are `from_value`, `to_value` and `change`. Time shares are fractions. Tests CSV uses percentage points for differences in time shares.
 
 Merge duplicate intervals within a condition for the same track. Flag conflicting overlap across mutually exclusive conditions.
 Report exclusions, valid duration and group count. Save edits as new revisions. Keep prior definitions while referenced by a result or comment.

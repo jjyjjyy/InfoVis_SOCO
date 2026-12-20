@@ -31,7 +31,7 @@ Current inputs are listed below. For a working prediction file see [Classificati
   - `"split_recording":"rec01"` uses two equal halves.
 - `states` holds one or more state IDs from that run. `confidence` is `Tentative`, `Partial` or `Reviewed`.
 - Optional `feature` (measurement column), `criterion` and analyst `note`. A mapping note describes the state selection.
-- Definitions select existing labels. The viewer computes summaries over shared observations. Selecting a time bin seeks the player and preserves the condition totals. No measurement is selected by default.
+- Definitions select existing labels. Use `group_id` on all clips or none. The [unit and aggregation rules](CONTEXT.md) apply to exploratory comparisons. Saved estimates and `p_adj` stay unchanged.
 
 ## Saved reports, schema 1
 

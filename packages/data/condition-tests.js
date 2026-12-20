@@ -68,28 +68,49 @@ const ConditionTests=(()=>{
   }
   function units(group,byId,key){
     const map=new Map()
-    let missing=false
+    let missing=0
     for(const row of group.rows){
       const id=byId?row.group:row.rec
-      if(!id){missing=true;continue}
+      if(!id){missing++;continue}
       if(!map.has(id))map.set(id,[])
       map.get(id).push(row)
     }
-    for(const [id,rows] of map)map.set(id,Q.summarize(rows)[key])
-    return {map,missing}
+    const points=new Map()
+    for(const [id,rows] of map){
+      const g=Q.summarize(rows)
+      if(Number.isFinite(g[key]))points.set(id,{id,value:g[key],row:rows.find(w=>w.hit)||rows[0],seconds:g.exposure})
+    }
+    return {ids:[...map.keys()],points,missing}
   }
-  function compare(left,right,pairedOnly){
-    if(left.missing||right.missing)return {reason:'Missing unit IDs'}
-    const a=left.map,b=right.map
-    if(!a.size||!b.size)return {reason:'No shared observations'}
-    const same=[...a.keys()].filter(id=>b.has(id))
-    const paired=pairedOnly||same.length>0
-    if(!pairedOnly&&paired&&(same.length!==a.size||same.length!==b.size))return {reason:'Partial pairing. Choose paired units or revise the IDs.'}
-    const complete=same.filter(id=>Number.isFinite(a.get(id))&&Number.isFinite(b.get(id)))
-    const values=map=>paired?complete.map(id=>map.get(id)):[...map.values()].filter(Number.isFinite)
-    const x=values(a),y=values(b)
-    const counts={paired,n1:x.length,n2:y.length,excluded:paired?a.size+b.size-same.length-x.length:a.size+b.size-x.length-y.length}
-    const test=permutation(x,y,paired)
+  function sample(method,key,byId,pairedOnly){
+    const groups=method.groups.map(g=>units(g,byId,key))
+    const missing=groups.reduce((s,g)=>s+g.missing,0)
+    const union=new Set(groups.flatMap(g=>g.ids))
+    const repeated=union.size>0&&groups.every(g=>g.ids.length===union.size)
+    const paired=pairedOnly||repeated
+    const complete=paired?[...union].filter(id=>groups.every(g=>g.points.has(id))):[]
+    const columns=groups.map(g=>{
+      const points=paired?complete.map(id=>g.points.get(id)):[...g.points.values()]
+      const values=points.map(p=>p.value)
+      return {points,values,ids:g.ids,members:new Set(g.ids),mean:points.length?sum(values)/points.length:null,
+        excluded:(paired?union.size:g.ids.length)-points.length,missing:g.missing}
+    })
+    return {method,columns,paired,missing,excluded:paired?union.size-complete.length:sum(columns.map(c=>c.excluded))}
+  }
+  function compare(sample,i,j,pairedOnly){
+    const [a,b]=[sample.columns[i],sample.columns[j]]
+    const x=a.values,y=b.values
+    const shared=a.ids.filter(id=>b.members.has(id)).length
+    const paired=sample.paired||shared>0&&shared===a.ids.length&&shared===b.ids.length
+    const counts={paired,n1:x.length,n2:y.length,excluded:sample.paired?sample.excluded:a.excluded+b.excluded}
+    if(a.missing||b.missing)return {...counts,reason:'Missing unit IDs'}
+    if(!pairedOnly&&shared&&!paired)return {...counts,paired:null,reason:'Partial pairing. Choose paired units or revise the IDs.'}
+    const byId=paired?new Map(b.points.map(p=>[p.id,p.value])):null
+    const right=paired?a.points.map(p=>byId.get(p.id)):y
+    if(paired&&(x.length!==y.length||right.some(v=>!Number.isFinite(v)))){
+      return {...counts,paired:null,reason:'Incomplete measures. Choose paired units.'}
+    }
+    const test=permutation(x,right,paired)
     return test?{...counts,...test}:{...counts,reason:paired?'Need 2 complete pairs':'Need 2 independent units per condition'}
   }
   function run(data,key,pairedOnly=false){
@@ -97,21 +118,36 @@ const ConditionTests=(()=>{
     if(!memo){memo=new Map();cache.set(data,memo)}
     const id=key+'/'+pairedOnly
     if(memo.has(id))return memo.get(id)
-    const active=data.methods.filter(m=>m.active)
     const byId=Q.usesUnitIds(data)
-    const rows=[]
-    for(const method of active){
-      const groups=method.groups.map(g=>units(g,byId,key))
-      for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
-        rows.push({method,from:i,to:j,...compare(groups[i],groups[j],pairedOnly)})
+    const samples=new Map(),rows=[]
+    for(const method of data.methods.filter(m=>m.active)){
+      const group=sample(method,key,byId,pairedOnly)
+      samples.set(method.id,group)
+      for(let i=0;i<group.columns.length;i++)for(let j=i+1;j<group.columns.length;j++){
+        rows.push({method,from:i,to:j,...compare(group,i,j,pairedOnly)})
       }
     }
     rows.sort((a,b)=>a.from-b.from||a.to-b.to)
     holm(rows)
-    const result={rows,byId}
+    const result={rows,byId,samples}
     memo.set(id,result)
     return result
   }
-  return {run,permutation,holm}
+  function view(data,key,contrast,aggregation='unit_mean'){
+    const out=Q.outcomes(data,key,contrast)
+    out.aggregation=aggregation
+    if(aggregation==='pooled_time')return out
+    const tests=run(data,key,aggregation==='paired_group_mean')
+    const rows=out.rows.map(r=>{
+      if(!r.method.active)return r
+      const sample=tests.samples.get(r.method.id)
+      const columns=out.sides.map(i=>sample.columns[i])
+      const values=columns.map(c=>c.mean)
+      const delta=out.pair&&values.every(Number.isFinite)?values[1]-values[0]:null
+      return {...r,values,delta,sample,columns}
+    })
+    return {...out,rows,tests,paired:aggregation==='paired_group_mean'}
+  }
+  return {run,view,permutation,holm}
 })()
 if(typeof module!=='undefined')module.exports=ConditionTests

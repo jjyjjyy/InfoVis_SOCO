@@ -37,7 +37,7 @@ window.SavedViews=(()=>{
     }
     return {ep,rec,layer,index,run_id}
   }
-  function linked(result,clip,play,peer){
+  function linked(result,clip,play,peer,at){
     const track=align(result,clip,peer)
     if(!track)return false
     const {ep,rec,layer,index,run_id}=track
@@ -49,8 +49,9 @@ window.SavedViews=(()=>{
     if(visible.length)select(visible,null,0,result.title)
     else clearSelection()
     state.ep=ep
-    player.seek(ep,clip.start_s)
-    show(clip.start_s,true)
+    const time=Number.isFinite(at)&&at>=clip.start_s&&at<clip.end_s?at:clip.start_s
+    player.seek(ep,time)
+    show(time,true)
     if(play)player.toggle(clip.end_s)
     return true
   }
@@ -191,15 +192,11 @@ window.SavedViews=(()=>{
   function render(host,type,c,changed,signal,widgets){
     const reports=list(type)
     host.classList.toggle('prediction-view',type==='classification')
-    if(type==='comparison'&&ExperimentEditor.context().questions.length&&(c.settings?.experiment||!c.settings?.study&&!c.settings?.analysis_id)){
-      c.settings??={}
-      ExperimentView.render(host,c,reports,changed,linked)
-      return
-    }
     if(type==='comparison'&&!reports.some(r=>r.analysis_id===c.settings?.analysis_id)&&
-        (QuestionAnnotations.questions().length||!reports.length||c.settings?.study)){
+        (ExperimentView.entries().length||!reports.length||c.settings?.study||c.settings?.experiment)){
       c.settings??={}
-      listen(QuestionView.render(host,c,reports,changed,signal,linked),signal)
+      const sync=QuestionView.render(host,c,reports,changed,signal,linked)
+      if(sync)listen(sync,signal)
       return
     }
     if(!reports.length){
@@ -218,7 +215,7 @@ window.SavedViews=(()=>{
     const prediction=a.type==='prediction'
     const estimates=pair?[]:ResultMatch.savedEffects(a,reports)
     const saved=estimates.find(g=>g.effect.effect_id===c.settings.effect)||estimates[0]
-    host.innerHTML=`<div class="saved-picker${pair?' comparing-runs':''}"><label>Analysis result<select id="analysis-result">${choices(reports,a)}</select></label>
+    host.innerHTML=`${type==='comparison'?'<div class="q-provenance"><strong>Saved analysis</strong><small>Estimates and adjusted p-values from the imported report</small></div>':''}<div class="saved-picker${pair?' comparing-runs':''}"><label>Analysis result<select id="analysis-result">${choices(reports,a)}</select></label>
         ${pair?'<label>Compare with<select id="analysis-peer">'+choices(peers,b)+'</select></label>':''}
         ${reports.length>1&&!AnalysisFiles.schema(type)?'<button type="button" class="light" data-compare-result aria-pressed="'+pair+'" '+(peers.length?'':'disabled title="No other model has the same analysis and matching clips"')+'>'+(pair?'Close comparison':type==='comparison'?'Compare reports':'Compare results')+'</button>':''}</div>
       ${saved?'<section class="q-estimates">'+QuestionCharts.estimates(a,estimates,saved.effect.effect_id)+'</section>':''}
@@ -227,7 +224,7 @@ window.SavedViews=(()=>{
       <div class="saved-grid${pair?' dual':''}"><section></section>${pair?'<section></section>':''}</div>${pair?'</details>':''}`}`
     const set=(x,y,effect)=>{
       player.pause()
-      const preserve=prediction&&a.analysis_id===x?c.settings:{}
+      const preserve=prediction&&a.analysis_id===x?c.settings:c.settings.returnTo?{returnTo:c.settings.returnTo}:{}
       c.settings={...preserve,analysis_id:x,compare_id:y&&x!==y?y:undefined,...(effect?{effect}:{})}
       changed()
       if(x!==a.analysis_id||pair&&!y){
@@ -244,7 +241,15 @@ window.SavedViews=(()=>{
       set(next.analysis_id,other?.analysis_id)
     }
     if(type==='comparison'){
-      const open=q=>{player.pause();c.settings={study:q?.id||true};changed()}
+      const open=q=>{
+        player.pause()
+        const target=q||QuestionAnnotations.questions().find(item=>{
+          const origin=byId(item.analysis_id)
+          return a.question_id&&origin?.question_id===a.question_id
+        })
+        c.settings=c.settings.returnTo||{study:target?.id||true,run:a.run_id}
+        changed()
+      }
       host.querySelector('[data-questions]').onclick=()=>open(QuestionAnnotations.questions().find(q=>q.analysis_id===a.analysis_id))
       host.querySelector('[data-ask]').onclick=()=>ExperimentEditor.edit(null,q=>{c.settings={experiment:q.question_id};changed()},a)
     }

@@ -18,22 +18,21 @@ const ModulePreview=(()=>{
       const max=values.reduce((x,n)=>Math.max(x,Math.abs(n)),0)||1
       return values.map((v,i)=>'<div class="preview-bar"><span>'+h(labels[i])+'</span><div><i style="width:'+100*Math.abs(v)/max+'%"></i></div><b>'+fmt(v)+'</b></div>').join('')
     }
-    const questions=m.result_type==='comparison'&&!settings?.analysis_id?QuestionAnnotations.questions():[]
-    const ctx=m.result_type==='comparison'&&!settings?.analysis_id?ExperimentEditor.context():null
-    const experiment=ctx?.questions.find(q=>q.question_id===settings?.experiment)||(!settings?.study&&ctx?.questions[0])
-    const question=experiment||questions.find(q=>q.id===settings?.study)||questions[0]
+    const items=m.result_type==='comparison'&&!settings?.analysis_id?ExperimentView.entries():[]
+    const question=ExperimentView.current(items,settings||{})
     let content='',caption=''
     if(!ready){
       caption=m.placeholder?'':m.result_type?'Add a result JSON of type '+h(m.id==='soco.video'?'prediction or classification':m.result_type)+' in Project > Manage files.':'Check the required data in Technical details.'
     }else if(question){
       caption=h(question.title)
       try{
-        const data=experiment?ExperimentView.data(experiment,ctx):QuestionView.result(question)
-        content='<strong>'+h(data.a?.name||question.behavior)+'</strong><small>Time share / '+h(data.conditions.map(c=>c.name).join(' / '))+'</small>'
-        content+=data.methods.filter(v=>v.active).map(method=>{
-          const shares=method.groups.map(g=>g.share)
-          const tracks=shares.map((v,i)=>'<i class="side-'+i+'" style="width:'+100*(v||0)+'%"></i>').join('')
-          return '<div class="q-preview"><span>'+h(method.name)+'</span><div class="preview-bar">'+tracks+'</div><b>'+shares.map(pct).join(' / ')+'</b></div>'
+        const data=ExperimentView.compute(question)
+        const out=ExperimentView.outcome(question,settings||{},data)
+        content='<strong>'+h(question.behavior)+'</strong><small>'+h(QuestionCharts.metrics[out.key]+' / '+out.conditions.map(c=>c.name).join(' / '))+'</small>'
+        const max=out.key==='share'?1:Math.max(.00001,...out.rows.flatMap(r=>r.values||[]))
+        content+=out.rows.filter(r=>r.method.active).map(({method,values})=>{
+          const tracks=values.map((v,i)=>'<i class="side-'+out.sides[i]+'" style="width:'+100*(v||0)/max+'%"></i>').join('')
+          return '<div class="q-preview"><span>'+h(method.name)+'</span><div class="preview-bar">'+tracks+'</div><b>'+values.map(v=>QuestionCharts.value(out.key,v)).join(' / ')+'</b></div>'
         }).join('')
       }catch(e){content=h(e.message)}
     }else if(m.result_type==='comparison'&&!result){

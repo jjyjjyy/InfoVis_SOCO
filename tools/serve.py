@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = re.compile(r"(?:index\.html|theme\.css|src/(?:study/)?[\w-]+\.(?:js|css)|"
-                   r"inputs/(?:(?:clusters|information|relationships|analysis)/)?INPUTS\.md|"
+                   r"inputs/(?:(?:clusters|information|relationships|analysis)/)?INPUTS\.md|inputs/analysis/(?:CONTEXT|PREDICTION)\.md|"
                    r"data/clips/(?:index\.js|tsne\.js|analyses\.js|questions\.js|analyses/[a-z0-9-]+\.json|pose/clip-[ab]\.js))")
 PLATFORM = re.compile(r"(?:packages/(?:core|sdk|data)/[\w-]+\.(?:js|css)|registry/(?:catalog\.json|(?:builtins|offline)\.js|"
                       r"packages/[\w-]+/\d+\.\d+\.\d+/index\.js)|data/db/clips/[\w-]+\.(?:json|parquet)|"

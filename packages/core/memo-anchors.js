@@ -84,7 +84,11 @@ const MemoAnchors=(()=>{
     const fields=JSON.parse(target)
     const item=attach('analysis_result',panel,node.dataset.resultLabel||heading(panel),{...fields,target})
     const s=item.view.layout?.extras?.[panel]?.settings
-    if(s&&fields.study)Object.assign(s,{study:fields.study,run:fields.run_id,measure:fields.measure})
+    if(s&&(fields.study||fields.question_id)&&fields.run_id&&fields.aggregation){
+      Object.assign(s,{method:fields.run_id,run:fields.run_id,measure:fields.measure,aggregation:fields.aggregation})
+      if(fields.study)s.study=fields.study
+      else s.experiment=fields.question_id
+    }
     if(s&&fields.case_id){
       const id=PredictionData.key(fields)
       if(s.case!==id)s.range='input'
@@ -93,7 +97,7 @@ const MemoAnchors=(()=>{
     }
     if(s&&fields.condition_id&&node.dataset.side!=null){
       const target=+node.dataset.side
-      if(s.method!==fields.run_id||s.side!==target){s.position=0;s.subset='all'}
+      if(s.interval?.side!==target)delete s.interval
       s.method=fields.run_id
       s.side=target
     }
@@ -103,7 +107,7 @@ const MemoAnchors=(()=>{
     }
     return item
   }
-  const resultNode=a=>[...tile(a.panel)?.querySelectorAll('[data-result-anchor]')||[]].find(n=>n.dataset.resultAnchor===a.target)
+  const resultNode=a=>[...tile(a.panel)?.querySelectorAll('[data-result-anchor]')||[]].find(n=>n.dataset.resultAnchor===a.target||n.dataset.previousAnchor===a.target)
   function locate(e){
     const node=e.target
     const panel=node.closest('.tile')?.dataset.tile
@@ -152,7 +156,16 @@ const MemoAnchors=(()=>{
       if(!ids.every(has)||!SocoModules.installed().some(m=>m.id===saved?.kind))return 'Result unavailable. Restore the original report and dashboard to open this memo.'
     }
     const view=task(row.view,a)
-    const snapshot=view===row.view.view?row.view:{...row.view,view,link:null,viewRange:null,relation:'next'}
+    let snapshot=view===row.view.view?row.view:{...row.view,view,link:null,viewRange:null,relation:'next'}
+    if(a.kind==='analysis_result'&&(a.study||a.annotation_ref)&&a.run_id){
+      snapshot=structuredClone(snapshot)
+      const s=snapshot.layout?.extras?.[a.panel]?.settings
+      if(s){
+        s.run=s.method=a.run_id
+        if(a.study)s.study=a.study
+        else s.experiment=a.question_id
+      }
+    }
     Session.restore(snapshot,{keepPlayback:true})
     const panel=['timeline','review'].includes(a.panel)?'main':a.panel
     const node=panel==='layers'?document.querySelector('.filters .layers'):tile(panel)

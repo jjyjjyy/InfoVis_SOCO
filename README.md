@@ -41,7 +41,7 @@ The example includes the coordinates. External projects can supply [tsne_x and t
 
 ## Analysis
 
-- **Condition comparison** opens a research question. The first table compares methods using shared observation time or complete paired units. **Recording statistics** covers the full scope of each condition. Pick a time bin or condition bar to seek in the shared player. Edit state assignments in **Annotate clusters** or **Revise**.
+- **Condition comparison** opens a research question. The first table compares methods on common observations. Unit means, paired units and pooled time are available for both imported and project questions. **Recording statistics** covers the full scope of each condition. Pick a time bin or condition bar to seek in the shared player. Edit state assignments in **Annotate clusters** or **Revise**.
 - **Saved reports** shows estimates supplied by the analyst. For a [comparison across methods](inputs/analysis/INPUTS.md#comparison), use the same question and effect IDs. The estimates and adjusted p-values in a report stay fixed when annotations change.
 - **Prediction results** shows the saved evaluation split and test cases. Clip filters leave scores unchanged. Comparing two runs requires matching targets and evaluation units.
 - **Analysis details** lists the result ID, layer, clip duration and condition names first, then the settings and other fields saved by the analyst.
@@ -51,15 +51,21 @@ Models share observations. The example tests clips from two recordings. [Measure
 
 ### Pairwise tests
 
-The comparison table pools time or averages complete paired units. The test table always gives each unit equal weight. Differences are second minus first, in percentage points for time share.
+**Exploratory comparison** uses the current annotations. The bars, unit dots, matrix and tests use the same values for each method. Choose a method to inspect its distribution. The vertical line marks the mean. Select a dot or a value under **Unit values** to locate an example in the recording.
 
-Set `group_id` to the independent experimental unit. If no IDs are supplied, the viewer treats recordings as independent. Set IDs before interpreting results if multiple recordings come from the same subject or group.
+Each matrix cell shows row minus column and the Holm-adjusted p-value. Time shares differ in percentage points. Select a cell to focus the corresponding pair. **All conditions** restores the full view. With two conditions, expand **Comparison matrix**.
+
+- **Unit means** weights units equally. Repeated observations within a unit are combined before computing its measure.
+- **Paired units** keeps only units with a measurable value in every condition of the question. Focusing a pair keeps this sample fixed. A unit with no bouts has zero occupancy and no measurable bout length.
+- **Pooled time** combines observations across units. This view and **Recording statistics** are descriptive. Switch to unit means or paired units to test differences.
+
+Set `group_id` to the independent experimental unit. Without IDs the viewer uses the recording as the unit. Set IDs before interpreting results if multiple recordings come from the same subject or group.
 
 - Matching IDs use paired sign flips. Disjoint IDs use independent label permutations. For partial overlap, choose **Paired units** to restrict the test to complete pairs.
 - Tests require exchangeable labels under the null and at least two complete pairs or two units per independent sample. The two-sided statistic is the absolute difference of unit means. Tests enumerate up to 65,536 assignments. Larger tests sample 9,999 assignments with seed 1729 and use (extremes + 1) / 10,000.
 - Holm correction covers every condition pair and mapped method for the current question and measure. Filtering the display keeps the full family. Stars mark adjusted p below .05, .01 and .001. Filter by **Holm p < .05** to show significant rows. **Tests CSV** exports visible rows with sample counts, exclusions, differences and both p-values.
 
-Use saved reports for prespecified tests, covariates, nested designs or corrections across questions. The viewer displays their `p_adj` as supplied.
+**Saved analysis** displays estimates and `p_adj` from the imported report. Use these results for prespecified tests, covariates, nested designs or corrections across questions. Changes to the exploratory comparison leave the report intact.
 
 ## Save a project
 

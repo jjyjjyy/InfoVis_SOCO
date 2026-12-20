@@ -9,7 +9,7 @@ const QuestionCharts=(()=>{
   }
   function scope(out){
     const [a,b]=out.conditions
-    const basis=out.paired?'Paired unit means':'Shared observation time'
+    const basis=out.paired?'Paired unit means':out.tests?(out.tests.byId?'Mean across units':'Mean across recordings'):'Pooled observations'
     if(!out.pair)return basis
     return basis+' / '+b.name+' - '+a.name+(out.key==='share'?' (percentage points)':'')
   }
@@ -23,14 +23,15 @@ const QuestionCharts=(()=>{
     const max=key==='share'?1:Math.max(.0001,...rows.flatMap(r=>r.values?.map(v=>v??0)||[]))
     const head=conditions.map((c,i)=>'<span><i class="q-dot side-'+out.sides[i]+'"></i>'+h(c.name)+'</span>').join('')
     return `<div class="q-methods" style="--columns:${conditions.length};min-width:${150+conditions.length*80+(pair?80:0)}px">
-      <div class="q-grid q-legend"><span>Clustering method</span>${head}${pair?'<span>Difference</span>':''}</div>`+rows.map(({method:m,values,units})=>{
+      <div class="q-grid q-legend"><span>Clustering method</span>${head}${pair?'<span>Difference</span>':''}</div>`+rows.map(({method:m,values,columns,sample})=>{
       const sub=m.missing.length?'Missing '+m.missing.join(', '):m.mapping?m.mapping.states.join(' + '):'Not assigned'
-      const name='<span class="q-run"><strong>'+h(m.name)+'</strong><small>'+h(sub)+(units?' / '+units.complete.length+' paired units':'')+'</small></span>'
+      const name='<span class="q-run"><strong>'+h(m.name)+'</strong><small>'+h(sub)+(sample?.paired?' / paired':'')+'</small></span>'
       if(!values)return '<div class="q-grid q-unmapped">'+name+'<span>Not included</span></div>'
       const cells=values.map((v,i)=>{
         const g=m.groups[out.sides[i]]
-        const base=units?units.complete.length+' paired units':fmt(g.time)+' of '+fmt(g.exposure)+' s / '+g.n+' bouts'
-        return `<span class="q-cell side-${out.sides[i]}" title="${h(conditions[i].name+' / '+base)}"><b>${value(key,v)}</b>
+        const n=columns?.[i].points.length
+        const base=n!=null?n+' units':fmt(g.time)+' of '+fmt(g.exposure)+' s / '+g.n+' bouts'
+        return `<span class="q-cell side-${out.sides[i]}" data-side="${out.sides[i]}" title="${h(conditions[i].name+' / '+base)}"><b>${value(key,v)}</b>${n!=null?'<small>n='+n+'</small>':''}
           <i><em style="width:${100*(v??0)/max}%"></em></i></span>`
       }).join('')
       return `<button type="button" class="q-grid q-run-button" data-method="${m.index}" aria-pressed="${index===m.index}">
@@ -63,7 +64,7 @@ const QuestionCharts=(()=>{
   function summary(data,model){
     const {conditions}=data
     const show=(g,key)=>'<td>'+value(key,g[key])+'</td>'
-    const label=i=>'<th><i class="q-dot side-'+i+'"></i>'+h(conditions[i].name)+'</th>'
+    const label=i=>'<th><button class="exp-bar side-'+i+'" data-method-index="'+model.index+'" data-side="'+i+'" aria-pressed="false" '+(model.groups[i].exposure?'':'disabled')+'><i class="q-dot"></i>'+h(conditions[i].name)+'</button></th>'
     return `<div class="q-summary"><table><thead><tr><th>Condition</th><th>Observed</th><th>In behavior</th><th title="One continuous period in the mapped states">Bouts</th><th>Mean bout</th><th>Longest</th></tr></thead><tbody>${model.groups.map((g,i)=>
       '<tr>'+label(i)+show(g,'exposure')+show(g,'time')+'<td>'+g.n+'</td>'+show(g,'average')+show(g,'longest')+'</tr>').join('')}</tbody></table></div>`
   }

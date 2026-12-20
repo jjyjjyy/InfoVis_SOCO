@@ -3,7 +3,7 @@ const ExperimentEditor=(()=>{
   const A=QuestionAnnotations,X=AnalysisContext
   const storage='behaviall.analysis-context.1.'+Recording.id
   const measures={time_share:'Time share (%)',bout_rate:'Bouts per minute',mean_duration:'Mean bout (s)'}
-  const aggregations={pooled_time:'Pooled observations',paired_group_mean:'Paired units'}
+  const aggregations={unit_mean:'Unit means',paired_group_mean:'Paired units',pooled_time:'Pooled time (descriptive)'}
   const id=()=>ProjectMemos.id()
   function context(){
     const p=A.project()
